@@ -554,6 +554,9 @@ header.masthead h1::after{ content:"用"; display:inline-block; margin-left:.45e
 .mat-doc b{ color:var(--ai); }
 .mat-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .mat-table{ border-collapse:collapse; width:100%; font-size:.84rem; line-height:1.5; }
+/* 列が多い表は縮めずに横へスクロールさせる（1〜2字ずつ折り返すと読めない） */
+.mat-table th, .mat-table td{ min-width:4.6em; }
+.mat-table thead th{ white-space:nowrap; }
 .mat-table th, .mat-table td{ border:1px solid var(--line); padding:6px 8px; vertical-align:top; }
 .mat-table thead th{ background:var(--surface-2); font-weight:700; text-align:center; }
 .mat-table tbody th{ text-align:left; font-weight:700; background:color-mix(in srgb, var(--surface-2) 45%, transparent); }
