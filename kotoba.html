@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="以上・未満、及び・並びに、速やかに・遅滞なく など、規約や案内に出る言葉を正確に当てはめる4択ドリル。">
+<title>実用文の言葉</title>
+<style>  :root{
+    --ai:#2c5a4c;
+    --ai-deep:#1c3d33;
+    --yamabuki:#d27a22;
+    --yamabuki-deep:#9c5610;
+    --wakatake:#3f8a63;
+    --wakatake-bg:#e4f0e6;
+    --kobai:#b8483f;
+    --kobai-bg:#f7e6e2;
+    --bg:#e9ece5;
+    --surface:#fbfcf8;
+    --surface-2:#e0e5dc;
+    --ink:#1d2824;
+    --ink-soft:#56645d;
+    --line:#cad3c8;
+    --shadow:rgba(28,40,34,0.13);
+    --focus:#9c5610;
+    --shu:#d27a22;
+    --shu-ink:#fffaf2;
+    --kaisen:#dfe5dc;
+    --m1:#2c5a4c;
+    --m2:#d27a22;
+    --m3:#6c7fb0;
+    --m4:#b9c9b3;
+    --m5:#e9c89a;
+    --fusen:#f6d77a;
+    --pin:#c8463a;
+    --paper:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ai:#8ccab3;
+      --ai-deep:#bfe3d4;
+      --yamabuki:#f0a65c;
+      --yamabuki-deep:#f7c48f;
+      --wakatake:#7fc39e;
+      --wakatake-bg:#1b3328;
+      --kobai:#e2938c;
+      --kobai-bg:#3a2320;
+      --bg:#121816;
+      --surface:#1a221f;
+      --surface-2:#232d29;
+      --ink:#e3ebe6;
+      --ink-soft:#9dada5;
+      --line:#34423c;
+      --shadow:rgba(0,0,0,0.45);
+      --focus:#f0a65c;
+      --shu:#f0a65c;
+      --shu-ink:#1e1204;
+      --kaisen:#1c2522;
+      --m1:#8ccab3;
+      --m2:#f0a65c;
+      --m3:#a4b3e6;
+      --m4:#4f6b60;
+      --m5:#8a6a3f;
+      --fusen:#6b5a22;
+      --pin:#e07166;
+      --paper:#1e2724;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ai:#8ccab3;
+    --ai-deep:#bfe3d4;
+    --yamabuki:#f0a65c;
+    --yamabuki-deep:#f7c48f;
+    --wakatake:#7fc39e;
+    --wakatake-bg:#1b3328;
+    --kobai:#e2938c;
+    --kobai-bg:#3a2320;
+    --bg:#121816;
+    --surface:#1a221f;
+    --surface-2:#232d29;
+    --ink:#e3ebe6;
+    --ink-soft:#9dada5;
+    --line:#34423c;
+    --shadow:rgba(0,0,0,0.45);
+    --focus:#f0a65c;
+    --shu:#f0a65c;
+    --shu-ink:#1e1204;
+    --kaisen:#1c2522;
+    --m1:#8ccab3;
+    --m2:#f0a65c;
+    --m3:#a4b3e6;
+    --m4:#4f6b60;
+    --m5:#8a6a3f;
+    --fusen:#6b5a22;
+    --pin:#e07166;
+    --paper:#1e2724;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{
+    max-width:680px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+    position:relative;
+  }
+  .stage::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+    background-size:16px 16px;
+    opacity:.22;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+    z-index:0;
+  }
+  :root:not([data-theme="light"]) .stage::before{ mix-blend-mode:screen; opacity:.10; }
+  :root[data-theme="dark"] .stage::before{ mix-blend-mode:screen; opacity:.10; }
+
+  .stage > *{ position:relative; z-index:1; }
+
+  .rod{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 auto;
+  }
+  .rod::before,.rod::after{
+    content:'';
+    flex:1;
+    height:5px;
+    border-radius:3px;
+    background:var(--ai-deep);
+  }
+  .rod .knob{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--yamabuki);
+    box-shadow:0 0 0 2px var(--surface);
+    flex:none;
+  }
+
+  header.masthead{ text-align:center; padding:6px 0 22px; }
+  header.masthead .rod{ margin-bottom:16px; }
+  h1{
+    font-family:'Shippori Mincho', serif;
+    font-weight:800;
+    font-size:clamp(1.6rem, 1.1rem + 3vw, 2.3rem);
+    letter-spacing:.03em;
+    margin:0 0 8px;
+    text-wrap:balance;
+  }
+  header.masthead p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:.92rem;
+    line-height:1.75;
+  }
+
+  section{ display:block; }
+  section[hidden]{ display:none !important; }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:22px 20px;
+    box-shadow:0 3px 14px var(--shadow);
+  }
+  .card + .card{ margin-top:16px; }
+
+  .steps{
+    list-style:none;
+    margin:0 0 20px;
+    padding:0;
+    display:grid;
+    gap:8px;
+    font-size:.9rem;
+    color:var(--ink-soft);
+  }
+  .steps li{ display:flex; gap:10px; align-items:baseline; }
+  .steps .num{
+    font-family:'Shippori Mincho',serif;
+    color:var(--yamabuki-deep);
+    font-weight:700;
+    flex:none;
+    width:1.4em;
+  }
+
+  label.field-label{
+    display:block;
+    font-weight:700;
+    margin-bottom:4px;
+    font-size:.95rem;
+  }
+  .field-hint{
+    font-size:.8rem;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+
+  .unit-group{ margin-bottom:18px; }
+  .unit-group:last-child{ margin-bottom:0; }
+  .unit-group h3{
+    font-family:'Shippori Mincho',serif;
+    font-size:.95rem;
+    font-weight:700;
+    color:var(--ai);
+    margin:0 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    border:1.5px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:.84rem;
+    line-height:1.4;
+    cursor:pointer;
+    font-family:'Zen Maru Gothic',sans-serif;
+    text-align:left;
+  }
+  .chip:hover{ border-color:var(--ai); }
+  .chip.active{ background:var(--ai); color:var(--surface); border-color:var(--ai); font-weight:700; }
+
+  .selected-unit-box{
+    margin-top:18px;
+    padding:12px 14px;
+    background:var(--surface-2);
+    border-radius:8px;
+    font-size:.88rem;
+  }
+  .selected-unit-box strong{
+    font-family:'Shippori Mincho',serif;
+    color:var(--ai);
+  }
+
+  textarea:focus-visible, button:focus-visible, .choice:focus-visible, .chip:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:20px;
+  }
+  button.btn{
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    padding:15px 18px;
+    border-radius:10px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ button.btn{ transition:none; } }
+  button.btn:active{ transform:translateY(1px); }
+  button.btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+  .btn-primary{
+    background:var(--yamabuki);
+    color:#2a1c04;
+    box-shadow:0 3px 0 var(--yamabuki-deep);
+  }
+  :root:not([data-theme="light"]) .btn-primary{ color:#241a02; }
+  :root[data-theme="dark"] .btn-primary{ color:#241a02; }
+  .btn-primary:hover:not(:disabled){ filter:brightness(1.04); }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ai);
+    border-color:var(--ai);
+  }
+  .btn-secondary:hover:not(:disabled){ background:var(--surface-2); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:none;
+    text-decoration:underline;
+    padding:8px;
+    font-size:.9rem;
+  }
+
+  #error-banner[hidden]{ display:none !important; }
+  #error-banner{
+    background:var(--kobai-bg);
+    border:1px solid var(--kobai);
+    color:var(--kobai);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:.88rem;
+    margin-bottom:14px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+  }
+  #error-banner button{
+    background:none; border:none; color:inherit; font-weight:700; cursor:pointer; font-size:1rem; line-height:1;
+  }
+
+  .quiz-progress{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:6px;
+    font-family:'Shippori Mincho',serif;
+  }
+  .quiz-progress .count{ font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .quiz-progress .score{ font-size:.85rem; color:var(--ink-soft); font-family:'Zen Maru Gothic',sans-serif; }
+  .quiz-unit{
+    font-size:.8rem;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .passage-box{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:14px 16px;
+    margin:0 0 18px;
+  }
+  .passage-box .label{
+    font-weight:700;
+    color:var(--ai);
+    display:block;
+    margin-bottom:6px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+  .passage-box p{
+    font-family:'Shippori Mincho',serif;
+    font-size:.98rem;
+    line-height:1.9;
+    margin:0;
+    white-space:pre-wrap;
+  }
+  .dots{ display:flex; gap:5px; margin-bottom:18px; flex-wrap:wrap; }
+  .dots span{ width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .dots span.done-correct{ background:var(--wakatake); }
+  .dots span.done-wrong{ background:var(--kobai); }
+  .dots span.current{ background:var(--yamabuki); }
+
+  .question-text{
+    font-family:'Shippori Mincho',serif;
+    font-size:clamp(1.05rem, .9rem + 1vw, 1.3rem);
+    line-height:1.85;
+    margin:0 0 20px;
+    text-wrap:balance;
+  }
+
+  .choices{ display:grid; gap:10px; }
+  .choice{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    width:100%;
+    background:var(--bg);
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-size:1rem;
+    line-height:1.6;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .choice:hover:not(:disabled){ border-color:var(--ai); }
+  .choice .badge{
+    flex:none;
+    width:28px; height:28px;
+    border-radius:50%;
+    background:var(--surface-2);
+    color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.85rem;
+    font-family:'Shippori Mincho',serif;
+  }
+  .choice:disabled{ cursor:default; }
+  .choice.correct{ background:var(--wakatake-bg); border-color:var(--wakatake); }
+  .choice.correct .badge{ background:var(--wakatake); color:#fff; }
+  .choice.incorrect{ background:var(--kobai-bg); border-color:var(--kobai); }
+  .choice.incorrect .badge{ background:var(--kobai); color:#fff; }
+
+  .feedback{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .feedback .verdict{
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    font-size:1.15rem;
+    margin:0 0 10px;
+  }
+  .feedback .verdict.correct{ color:var(--wakatake); }
+  .feedback .verdict.incorrect{ color:var(--kobai); }
+  .feedback .explanation{ font-size:.95rem; line-height:1.8; margin:0 0 12px; }
+  .feedback .translation{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:.9rem;
+    line-height:1.8;
+  }
+  .feedback .translation .label{
+    font-weight:700;
+    color:var(--ai);
+    display:block;
+    margin-bottom:4px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+
+  .result-head{ text-align:center; padding:8px 0 22px; }
+  .stamp{
+    width:118px; height:118px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    border:3px solid var(--kobai);
+    box-shadow:inset 0 0 0 3px var(--surface), 0 3px 10px var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-5deg);
+    color:var(--kobai);
+    font-family:'Shippori Mincho',serif;
+  }
+  .stamp .frac{ font-size:1.7rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+  .stamp .of{ font-size:.7rem; margin-top:2px; }
+  .result-message{ font-size:.98rem; line-height:1.8; color:var(--ink-soft); max-width:32em; margin:0 auto; }
+
+  .guide-content{
+    font-size:.98rem;
+    line-height:1.95;
+  }
+  .guide-content h1,.guide-content h2,.guide-content h3{
+    font-family:'Shippori Mincho',serif;
+    margin:1.2em 0 .5em;
+    line-height:1.5;
+  }
+  .guide-content h1{ font-size:1.25rem; }
+  .guide-content h2{ font-size:1.12rem; }
+  .guide-content h3{ font-size:1.02rem; }
+  .guide-content p{ margin:0 0 .9em; }
+  .guide-content ul,.guide-content ol{ margin:0 0 1em; padding-left:1.4em; }
+  .guide-content li{ margin-bottom:.4em; }
+  .guide-content strong{ color:var(--ai); }
+  .guide-content code{ background:var(--surface-2); padding:.1em .3em; border-radius:4px; }
+  .thinking{ color:var(--ink-soft); }
+
+  footer{
+    text-align:center;
+    font-size:.75rem;
+    color:var(--ink-soft);
+    margin-top:34px;
+    line-height:1.7;
+  }
+
+
+/* ==== 記録機能 追加分 ==== */
+.sub-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:22px; }
+.stat-tile{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--bg); }
+.stat-tile .k{ display:block; font-size:.74rem; color:var(--ink-soft); letter-spacing:.06em; }
+.stat-tile .v{ display:block; font-size:1.5rem; font-weight:700; color:var(--ai); font-variant-numeric:tabular-nums; margin-top:2px; }
+.stat-tile .v small{ font-size:.8rem; font-weight:400; color:var(--ink-soft); margin-left:2px; }
+.stats-empty{ color:var(--ink-soft); padding:18px 0; }
+.stat-table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+.stat-table th{ text-align:left; font-size:.72rem; letter-spacing:.08em; color:var(--ink-soft); border-bottom:1px solid var(--line); padding:6px 8px; font-weight:700; }
+.stat-table td{ border-bottom:1px solid var(--line); padding:8px; vertical-align:middle; }
+.stat-table td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rate-bar{ display:block; position:relative; height:8px; border-radius:4px; background:var(--line); min-width:70px; }
+.rate-bar i{ position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--wakatake); }
+.rate-bar i.low{ background:var(--kobai); }
+.rate-bar i.mid{ background:var(--yamabuki); }
+.cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; max-width:330px; }
+.cal span{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:.74rem;
+  border-radius:6px; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+.cal span.head{ color:var(--ink-soft); font-size:.68rem; aspect-ratio:auto; padding-bottom:2px; }
+.cal span.on{ background:var(--wakatake); color:#fff; font-weight:700; }
+.cal span.today{ outline:2px solid var(--yamabuki); outline-offset:-2px; }
+.stats-section-title{ font-size:.95rem; font-weight:700; margin:26px 0 10px; color:var(--ai); }
+.wrongbox-line{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:6px; }
+.privacy-note{ font-size:.76rem; color:var(--ink-soft); margin-top:26px; line-height:1.7; }
+
+/* ==== 狭い画面（スマホ）の調整 ==== */
+@media (max-width:400px){
+  h1{ font-size:1.5rem; letter-spacing:.01em; }
+  .stage{ padding:20px 14px 48px; }
+  .card{ padding:18px 15px; }
+  .chip{ font-size:.82rem; padding:8px 12px; }
+  .stat-grid{ grid-template-columns:repeat(2,1fr); }
+}
+#btn-next-question{ scroll-margin-bottom:24px; }
+
+/* ==== 道場の切り替え ==== */
+nav.sister{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+nav.sister a{ font-size:.82rem; padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--ink-soft); text-decoration:none; background:var(--surface); }
+nav.sister a:hover{ border-color:var(--ai); color:var(--ai); }
+nav.sister a[aria-current]{ background:var(--ai); border-color:var(--ai); color:var(--surface); font-weight:700; }
+
+
+/* ==== 実用文道場の装い: 掲示板の深緑と、付箋・押しピン ==== */
+.stage::before,
+:root:not([data-theme="light"]) .stage::before,
+:root[data-theme="dark"] .stage::before{
+  background-image:radial-gradient(circle at 1px 1px, var(--kaisen) 1.2px, transparent 0);
+  background-size:14px 14px; opacity:1; mix-blend-mode:normal;
+}
+.rod{ gap:0; }
+.rod::before,.rod::after{ height:6px; border-radius:1px; background:var(--ai); }
+.rod .knob{ width:12px; height:12px; background:var(--pin); box-shadow:0 1px 0 var(--ai-deep), inset -2px -2px 0 rgba(0,0,0,.18); margin:0 6px; }
+header.masthead h1{ font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; letter-spacing:.08em; }
+header.masthead h1::after{ content:"用"; display:inline-block; margin-left:.45em; padding:.12em .42em .16em;
+  font-size:.46em; vertical-align:.45em; letter-spacing:0; color:#3b2a05; background:var(--fusen);
+  transform:rotate(4deg); box-shadow:2px 2px 0 var(--shadow); }
+.card{ border-radius:4px; box-shadow:0 1px 0 var(--line), 0 6px 16px -10px var(--shadow); }
+.btn-primary,
+:root:not([data-theme="light"]) .btn-primary,
+:root[data-theme="dark"] .btn-primary{ background:var(--ai); color:var(--surface); box-shadow:0 3px 0 var(--ai-deep); }
+.dots span.current{ background:var(--shu); }
+.stamp{ border-radius:3px; transform:rotate(-3deg); background:var(--fusen); color:#3b2a05; border:none;
+  box-shadow:3px 3px 0 var(--shadow); }
+.unit-group h3{ border-bottom-style:solid; border-bottom-width:2px; border-bottom-color:var(--ai); }
+.question-text{ font-family:'BIZ UDPGothic','Zen Kaku Gothic New',sans-serif; font-size:1rem; line-height:1.85; }
+.question-text .bosen{ text-decoration-color:var(--shu); }
+.q-prompt{ font-weight:700; color:var(--ink); font-size:.9rem; }
+
+/* ---- 資料 ---- */
+.material{ margin:4px 0 18px; display:flex; flex-direction:column; gap:14px; }
+.mat-block{ position:relative; background:var(--paper); border:1px solid var(--line); border-radius:3px;
+  padding:16px 14px 12px; font-family:'BIZ UDPGothic','Zen Kaku Gothic New',sans-serif; font-size:.9rem; line-height:1.75;
+  box-shadow:0 2px 0 var(--line); }
+.mat-block::before{ content:""; position:absolute; top:-6px; left:50%; width:12px; height:12px; margin-left:-6px;
+  border-radius:50%; background:var(--pin); box-shadow:0 1px 1px rgba(0,0,0,.3), inset -2px -2px 0 rgba(0,0,0,.18); }
+.mat-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
+.mat-title{ margin:0; font-weight:700; color:var(--ai); font-size:.92rem; }
+.mat-unit{ font-size:.74rem; color:var(--ink-soft); margin-left:auto; }
+.mat-note{ margin:8px 0 0; font-size:.74rem; color:var(--ink-soft); line-height:1.6; }
+.mat-block .bosen{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em;
+  text-decoration-color:var(--shu); font-weight:700; }
+.mat-doc b{ color:var(--ai); }
+.mat-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.mat-table{ border-collapse:collapse; width:100%; font-size:.84rem; line-height:1.5; }
+.mat-table th, .mat-table td{ border:1px solid var(--line); padding:6px 8px; vertical-align:top; }
+.mat-table thead th{ background:var(--surface-2); font-weight:700; text-align:center; }
+.mat-table tbody th{ text-align:left; font-weight:700; background:color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.mat-table td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.mat-legend{ list-style:none; display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 0 8px; padding:0; font-size:.78rem; color:var(--ink-soft); }
+.mat-legend li{ display:flex; align-items:center; gap:5px; }
+.mat-legend .sw{ width:14px; height:10px; border-radius:1px; display:inline-block; }
+.sw.s0,.bar.s0{ background:var(--m1); } .sw.s1,.bar.s1{ background:var(--m2); } .sw.s2,.bar.s2{ background:var(--m3); }
+.sw.k0,.seg.k0{ background:var(--m1); } .sw.k1,.seg.k1{ background:var(--m2); } .sw.k2,.seg.k2{ background:var(--m3); }
+.sw.k3,.seg.k3{ background:var(--m4); } .sw.k4,.seg.k4{ background:var(--m5); }
+.mat-bar{ display:flex; flex-direction:column; gap:8px; }
+.bar-row{ display:grid; grid-template-columns:minmax(4.5em, 28%) 1fr; gap:8px; align-items:center; }
+.bar-label{ font-size:.8rem; line-height:1.35; text-align:right; }
+.bar-cells{ display:flex; flex-direction:column; gap:3px; border-left:1.5px solid var(--ink-soft); padding:2px 0; }
+.bar-line{ display:flex; align-items:center; gap:6px; min-height:16px; }
+.bar{ height:14px; display:block; border-radius:0 2px 2px 0; min-width:1px; }
+.bar-val{ font-size:.78rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.mat-band{ display:flex; flex-direction:column; gap:8px; }
+.band-row{ display:grid; grid-template-columns:minmax(4em, 22%) 1fr; gap:8px; align-items:center; }
+.band-label{ font-size:.8rem; line-height:1.35; text-align:right; }
+.band-track{ display:flex; height:24px; border:1px solid var(--ink-soft); }
+.seg{ display:flex; align-items:center; justify-content:center; font-size:.74rem; font-variant-numeric:tabular-nums;
+  color:#fff; overflow:hidden; white-space:nowrap; border-right:1px solid var(--paper); }
+.seg:last-child{ border-right:none; }
+.seg.k1,.seg.k3,.seg.k4{ color:#1d2824; }
+.band-detail{ font-size:.7rem; color:var(--ink-soft); margin-top:2px; line-height:1.4; }
+.mat-linebox{ max-width:520px; margin:0 auto; }
+svg.mat-line{ width:100%; height:auto; display:block; font-family:'BIZ UDPGothic',sans-serif; }
+svg.mat-line .grid{ stroke:var(--line); stroke-width:1; }
+svg.mat-line .axis{ stroke:var(--ink-soft); stroke-width:1.5; }
+svg.mat-line .tick, svg.mat-line .xlab{ fill:var(--ink-soft); font-size:10.5px; }
+svg.mat-line .ser polyline{ fill:none; stroke-width:2.2; stroke-linejoin:round; }
+svg.mat-line .s0 polyline{ stroke:var(--m1); } svg.mat-line .s0 circle{ fill:var(--m1); }
+svg.mat-line .s1 polyline{ stroke:var(--m2); stroke-dasharray:6 3; } svg.mat-line .s1 rect{ fill:var(--m2); }
+svg.mat-line .s2 polyline{ stroke:var(--m3); stroke-dasharray:2 3; } svg.mat-line .s2 path{ fill:var(--m3); }
+svg.mat-line .val{ font-size:10.5px; font-weight:700; paint-order:stroke; stroke:var(--paper); stroke-width:3px; }
+svg.mat-line .v0{ fill:var(--m1); } svg.mat-line .v1{ fill:var(--m2); } svg.mat-line .v2{ fill:var(--m3); }
+.mat-talk{ margin:0; display:flex; flex-direction:column; gap:6px; }
+.talk-line{ display:grid; grid-template-columns:5.2em 1fr; gap:8px; }
+.talk-line dt{ font-weight:700; color:var(--ai); font-size:.82rem; padding-top:.1em; }
+.talk-line dd{ margin:0; }
+@media (max-width:420px){
+  .mat-block{ padding:14px 10px 10px; font-size:.86rem; }
+  .talk-line{ grid-template-columns:1fr; gap:0; }
+}
+/* ダーク（OS の設定に従うときと、手動で切り替えたとき） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) header.masthead h1::after,
+  :root:not([data-theme="light"]) .stamp{ color:var(--ink); }
+  :root:not([data-theme="light"]) .seg{ color:#10201a; }
+  :root:not([data-theme="light"]) .seg.k3, :root:not([data-theme="light"]) .seg.k4{ color:#e3ebe6; }
+}
+:root[data-theme="dark"] header.masthead h1::after,
+:root[data-theme="dark"] .stamp{ color:var(--ink); }
+:root[data-theme="dark"] .seg{ color:#10201a; }
+:root[data-theme="dark"] .seg.k3, :root[data-theme="dark"] .seg.k4{ color:#e3ebe6; }
+
+
+/* ==== 実用文道場 追加分 ==== */
+nav.sister{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+nav.sister a{ font-size:.82rem; padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--ink-soft); text-decoration:none; background:var(--surface); }
+nav.sister a:hover{ border-color:var(--ai); color:var(--ai); }
+nav.sister a[aria-current]{ background:var(--ai); border-color:var(--ai); color:var(--surface); font-weight:700; }
+.q-prompt{ font-size:.84rem; color:var(--ink-soft); margin:0 0 8px; }
+.question-text .bosen, .translation .bosen{ text-decoration:underline; text-decoration-thickness:2px;
+  text-underline-offset:.3em; text-decoration-color:var(--yamabuki); font-weight:700; }
+.question-text.big{ font-size:clamp(1.6rem, 1.2rem + 2vw, 2.1rem); text-align:center; letter-spacing:.08em; }
+.q-source{ font-size:.8rem; color:var(--ink-soft); text-align:right; margin:-12px 0 18px; }
+.feedback .word-head{ font-family:'Shippori Mincho',serif; font-weight:700; color:var(--ai); margin:0 0 6px; }
+.feedback .explanation{ white-space:pre-line; }
+.feedback .meta-note{ font-size:.76rem; color:var(--ink-soft); margin:10px 0 0; }
+.range-box{ margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
+.range-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.range-row input{ width:5.2em; font:inherit; font-size:1rem; padding:8px 10px; border-radius:8px;
+  border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums; }
+.range-row .chip{ margin-left:4px; }
+.word-table{ width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.6; }
+.word-table th{ text-align:left; font-size:.72rem; color:var(--ink-soft); border-bottom:1px solid var(--line); padding:6px; }
+.word-table td{ border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+.word-table td.no{ color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.word-table td.w{ font-family:'Shippori Mincho',serif; font-weight:700; width:8.5em; }
+.word-table td.w small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.74rem; line-height:1.5; }
+.guide-content table{ border-collapse:collapse; font-size:.9rem; margin:0 0 1em; line-height:1.55; }
+.guide-content th, .guide-content td{ border:1px solid var(--line); padding:6px 8px; }
+.guide-content th{ background:var(--surface-2); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+</head>
+<body>
+
+<div class="stage">
+  <header class="masthead">
+    <div class="rod"><span class="knob"></span><span class="knob"></span></div>
+    <h1>実用文の言葉</h1>
+    <p>「以上」と「超える」、「及び」と「並びに」、「速やかに」と「遅滞なく」——規約や案内の言葉は、一語の違いで答えが変わります。短い条文や案内に当てはめて練習します。アカウント登録は不要です。</p>
+    <div class="rod" style="margin-top:16px"><span class="knob"></span><span class="knob"></span></div>
+  </header>
+
+  <nav class="sister" aria-label="道場の切り替え"><a href="https://upopotennis-gif.github.io/kokugo-dojo/">国語道場トップ</a><a href="./">資料読解道場</a><a href="kotoba.html" aria-current="page">実用文の言葉</a></nav>
+
+  <div id="error-banner" hidden>
+    <span id="error-text"></span>
+    <button type="button" id="error-close" aria-label="閉じる">×</button>
+  </div>
+
+  <main id="app">
+
+    <section id="view-setup">
+      <div class="card">
+        <ol class="steps">
+          <li><span class="num">一</span>単元を選ぶ（先に「学習ガイド」で読み取りの手順を読むのがおすすめ）</li>
+          <li><span class="num">二</span>「クイズを始める」を押して4択に挑戦</li>
+        </ol>
+
+        <div id="unit-groups"></div>
+
+        
+
+        <div class="selected-unit-box" id="selected-unit-box" hidden>
+          選択中: <strong id="selected-unit-label"></strong>
+          <span id="selected-unit-count" style="color:var(--ink-soft)"></span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-make-quiz" disabled>クイズを始める</button>
+          <button type="button" class="btn btn-secondary" id="btn-view-guide" disabled>学習ガイドを見る</button>
+        </div>
+
+        <div class="sub-actions">
+          <button type="button" class="btn btn-secondary" id="btn-wrongbox">苦手ボックスから10問</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats">これまでの記録</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" hidden>
+      <div class="card">
+        <div class="quiz-progress">
+          <span class="count" id="quiz-count">問 1 / 10</span>
+          <span class="score" id="quiz-score">正解 0</span>
+        </div>
+        <p class="quiz-unit" id="quiz-unit"></p>
+        <div class="dots" id="quiz-dots"></div>
+        <div class="material" id="quiz-material" hidden></div>
+        <p class="q-prompt" id="quiz-prompt" hidden></p>
+        <p class="question-text" id="quiz-question"></p>
+        <p class="q-source" id="quiz-source" hidden></p>
+        <div class="choices" id="quiz-choices"></div>
+
+        <div class="feedback" id="quiz-feedback" hidden>
+          <p class="verdict" id="feedback-verdict"></p>
+          <p class="word-head" id="feedback-head" hidden></p>
+          <p class="explanation" id="feedback-explanation"></p>
+          <div class="translation" id="feedback-translation" hidden>
+            <span class="label">現代語訳</span>
+            <span id="feedback-translation-text"></span>
+          </div>
+          <p class="meta-note" id="feedback-meta" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-next-question" hidden>次の問題へ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-result" hidden>
+      <div class="card">
+        <div class="result-head">
+          <div class="stamp"><span class="frac" id="result-frac">0/10</span><span class="of">正解</span></div>
+          <p class="result-message" id="result-message"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-wrong-only" hidden>間違えた問題だけもう一度</button>
+          <button type="button" class="btn btn-secondary" id="btn-retry-quiz">同じ問題にもう一度挑戦</button>
+          <button type="button" class="btn btn-secondary" id="btn-new-quiz">違う10問に挑戦する</button>
+          <button type="button" class="btn btn-secondary" id="btn-guide-from-result">学習ガイドを見る</button>
+          <button type="button" class="btn btn-ghost" id="btn-change-unit">別の単元を選ぶ</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats-from-result">記録を見る</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-stats" hidden>
+      <div class="card">
+        <h2 class="card-title">これまでの記録</h2>
+        <div id="stats-body"></div>
+        <p class="privacy-note">
+          記録はこの端末のブラウザの中だけに保存されます。先生や他の人に送られることはありません。
+          ブラウザの履歴やサイトデータを消すと記録も消えます。
+        </p>
+        <div class="actions" style="margin-top:18px">
+          <button type="button" class="btn btn-secondary" id="btn-stats-back">単元選択に戻る</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats-reset">記録を消す</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-guide" hidden>
+      <div class="card">
+        <div class="guide-content" id="guide-content"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-guide-quiz">この範囲でクイズを始める</button>
+          <button type="button" class="btn btn-secondary" id="btn-guide-back">単元選択に戻る</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>実用文の言葉<br>資料・問題・解説はすべて独自に作成しています。資料の地名・団体・数値は架空のものです（実在の統計ではありません）。<br>試作版です。誤りに気づいたら、先生に知らせてください。</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var CONFIG = {"storeKey":"jitsuyoKotoba.v1","unitWord":"単元","lowScoreMessage":"学習ガイドの表で言葉の決まりを確かめてから、条文の言葉に線を引きながらもう一度解いてみましょう。","maxNo":0};
+  var UNITS = [{"chapter":"条件を読む","items":[{"id":"joken","label":"範囲と条件の言葉","hint":"以上・未満・超える、に限る・を除く、ただし・なお、いずれか・すべて"},{"id":"tsunagi","label":"並べる・選ぶ言葉","hint":"及び・並びに、又は・若しくは、かつ、等、それぞれ・ずつ・ごとに・あわせて"}]},{"chapter":"手続きと期限を読む","items":[{"id":"tetsuzuki","label":"手続きと文書の言葉","hint":"申請と届出・発行と交付・免除と還付・失効と無効と取消し・代理と委任"},{"id":"kigen","label":"時と期限の言葉","hint":"直ちに・遅滞なく、起算して、以前と前、満年齢、経過した日、消印有効と必着"}]}];
+  var POOL = [{"g":"joken","q":"申込みは35人で、そのうち昨年度も参加した人が4人いた。","c":["30人分","26人分","31人分","5人分"],"a":1,"e":"35人は30人を超えるので抽選になります。ただし書きにより、昨年度も参加した4人は抽選から除かれて先に参加が決まるので、抽選で決まる枠は30−4＝26人分です。「30人分」はただし書きの見落とし、「31人分」は抽選を受ける人数（35−4＝31人）と枠を取り違えた数、「5人分」は落選する人数（35−30＝5人）と取り違えた数です。","p":"資料のきまりに従うと、抽選で決まる参加者の枠は何人分か。最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>夏季ボランティア講座 参加者の決め方<\/p><\/div><div class=\"mat-doc\">定員は30人です。申込みが定員を超えた場合は、抽選とします。ただし、昨年度も参加した人は抽選の対象から除き、先に参加を決めます。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["2歳の子ども","高校1年生","3歳の子ども","大学1年生"],"a":2,"e":"「未満」は基準の数を含まないので、「3歳未満」は2歳以下を指し、3歳は入りません。3歳は「3歳以上中学生以下」に当たり、200円です。2歳の子どもは3歳未満なので無料、高校1年生と大学1年生は「高校生以上」に含まれるので400円です。「3歳未満」に3歳を入れてしまうと、正解を見落とします。","p":"次のうち、利用料金が200円になる人として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市民プール 利用料金（1回）<\/p><\/div><div class=\"mat-doc\">・大人（高校生以上）……400円<br>・子ども（3歳以上中学生以下）……200円<br>・3歳未満……無料<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"joken","q":"「参加者が10人以下の場合」と「参加者が10人未満の場合」","c":["「10人以下」は10人を含み、「10人未満」は10人を含まない。","「10人以下」は10人を含まず、「10人未満」は10人を含む。","「10人以下」も「10人未満」も、10人を含む。","「10人以下」も「10人未満」も、10人を含まない。"],"a":0,"e":"「以上・以下」は基準の数を含み、「未満・超える」は含みません。「10人以下」は10人、9人、8人…、「10人未満」は9人、8人…です。「以下は含まず、未満は含む」は含む・含まないを逆にした誤り、「どちらも含む」は「未満」も含むと考えた誤り、「どちらも含まない」は「以下」も含まないと考えた誤りです。「以」の字が付く言葉は基準を含む、と覚えておきます。","p":"二つの書き方の違いの説明として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"joken","q":"","c":["補助されない","50,000円","10,000円","40,000円"],"a":3,"e":"1人2,000円なので、25人ならそのまま2,000×25＝50,000円になりそうですが、ただし書きに「20人を超える場合は、20人分を限度とする」とあります。25人は20人を超えるので、2,000×20＝40,000円です。50,000円はただし書きの見落とし、10,000円は超えた5人分（2,000×5）だけを計算した取り違え、「補助されない」は20人を超えると対象外になると読んだ誤りです。","p":"資料のきまりに従うと、参加者が25人の合宿に対する補助額はいくらか。最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>部活動の合宿費用の補助（抜粋）<\/p><\/div><div class=\"mat-doc\">・補助の対象は、参加者が5人以上の合宿とする。<br>・補助額は、参加者1人につき2,000円とする。ただし、参加者が20人を超える場合は、20人分を限度とする。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["利用カードを持っていない人は、本の予約ができない。","利用カードを持っている人は、窓口でだけ本の予約ができる。","利用カードを持っていない人も、窓口でなら本の予約ができる。","利用カードを持っている人だけが、本を借りることができる。"],"a":0,"e":"「〜に限り」は、それ以外は認めないという意味です。カードを持っている人に限って予約を受け付けるので、持っていない人は予約できません。「窓口でだけ予約できる」は、「限り」が予約の方法をしぼっていると取り違えたもので、予約は窓口「又は」検索端末でできます。「持っていない人も窓口でなら」は、窓口が方法の一つにすぎず、カードの条件はなくならないので誤りです。「だけが本を借りられる」は、資料が述べる予約を貸出に広げています。","p":"資料から読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町図書館 予約サービスのご案内<\/p><\/div><div class=\"mat-doc\">本の予約は、北町図書館の利用カードをお持ちの方に限り、受け付けます。予約は、窓口又は館内の検索端末でできます。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"joken","q":"","c":["祝日に当たる月曜日","考査期間後の水曜日","考査期間中の火曜日","祝日でない土曜日"],"a":1,"e":"開放日は月曜日から金曜日までで、かっこ書きにより祝日と定期考査期間が除かれます。考査期間が終わった後の水曜日は、平日で、祝日でも考査期間でもないので開放されます。祝日に当たる月曜日は「祝日を除く」に、考査期間中の火曜日は「定期考査期間を除く」に当たります。土曜日は、祝日でなくても、もともと「月曜日から金曜日まで」に入りません。","p":"自習室が開放される日として最も適当なものを選べ。ただし、選択肢に書いてあること以外の事情はないものとする。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 自習室の開放<\/p><\/div><div class=\"mat-doc\">開放日：月曜日から金曜日まで（祝日及び定期考査期間を除く。）<br>開放時間：放課後から午後6時まで<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["許可を受けた生徒が、正門から指定の駐輪場まで自転車に乗って進む。","許可を受けていない生徒が、正門から指定の駐輪場まで自転車を押して歩く。","許可を受けた生徒が、正門から体育館前まで自転車を押して歩く。","許可を受けた生徒が、正門から指定の駐輪場まで自転車を押して歩く。"],"a":3,"e":"乗り入れは禁止が原則で、「この限りでない」（禁止を当てはめない）のは、①許可を受けた生徒が、②正門から指定の駐輪場まで、③押して歩く場合です。三つの条件をすべて満たすのは「許可を受けた生徒が指定の駐輪場まで押して歩く」ものだけです。「乗って進む」は③を、「許可を受けていない生徒」は①を、「体育館前まで」は②を外しており、いずれも原則どおり禁止に当たります。","p":"きまりに照らして認められる行動として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 自転車通学のきまり（抜粋）<\/p><\/div><div class=\"mat-doc\">校地内への自転車の乗り入れは禁止する。ただし、自転車通学の許可を受けた生徒が、正門から指定の駐輪場まで自転車を押して歩く場合は、この限りでない。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"「部室の使用は、午後6時までとする。ただし、大会前で顧問が認めた場合は、《この限りでない》。」","c":["大会前で顧問が認めた場合も、午後6時までに使用を終える。","大会前で顧問が認めた場合は、部室を使用できない。","大会前で顧問が認めた場合は、午後6時を過ぎても使用できる。","大会前で顧問が認めた場合は、午後6時より前に使用を終える。"],"a":2,"e":"「この限りでない」は、直前の決まり（ここでは「午後6時までとする」）をその場合には当てはめない、という意味です。したがって、大会前で顧問が認めた場合は、午後6時を過ぎても使用できます。「その場合も午後6時までに終える」は決まりをそのまま当てはめた誤り、「使用できない」は「限りでない」を禁止と取り違えた誤り、「午後6時より前に終える」は決まりをいっそう厳しくすると読んだ誤りです。","p":"傍線部の意味として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"joken","q":"「部室の鍵は、原則として顧問が管理する。」","c":["鍵は必ず顧問が管理し、例外は認められない。","鍵はふつう顧問が管理するが、例外もありうる。","鍵は、特別な場合に限って顧問が管理する。","鍵はだれが管理してもよく、顧問は一例にすぎない。"],"a":1,"e":"「原則として」は、ふつうはそうするが、特別な事情があれば例外もありうる、という意味です。「必ず顧問が管理し、例外は認められない」は「原則として」を「必ず」と読み、例外の余地をなくしています。「特別な場合に限って顧問が管理する」は原則と例外を逆にしています。「だれが管理してもよい」は「原則」を単なる例と読み、顧問が管理するというふつうの決まりまでなくしています。規約では、例外を置く場合に「原則として」と書き、「必ず」とは区別します。","p":"この文から読み取れることとして最も適当なものを選べ。","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["市外に住み、市内の高校に通い、アルバイトはしていない高校生","市内に住み、市外の高校に通い、アルバイトはしていない高校生","市外に住み、市外の高校に通い、市内でアルバイトをしている高校生","市外に住み、市外の高校に通い、アルバイトはしていない高校生"],"a":3,"e":"「いずれかに当てはまる」は、（1）〜（3）のうち一つでも当てはまれば申し込める、という意味です。市内の高校に通う人は（2）、市内に住む人は（1）、市内でアルバイトをしている人は（3）に当てはまり、申し込めます。住所も学校も市外で、アルバイトもしていない人は、どれにも当てはまりません。「いずれか」を「すべて」と読むと、四人とも申し込めないことになってしまいます。","p":"申し込むことができない人として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 防災講座 参加者募集<\/p><\/div><div class=\"mat-doc\">次の（1）〜（3）のいずれかに当てはまる方が申し込めます。<br>（1）みなと市内に住んでいる方<br>（2）みなと市内の学校に通っている方<br>（3）みなと市内で働いている方<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["営利を目的としない市内の合唱団が、入場無料の演奏会を開く。","営利を目的としない市内の合唱団が、入場料300円の演奏会を開く。","営利を目的としない市外の合唱団が、入場無料の演奏会を開く。","営利を目的とする市内の会社が、入場無料の説明会を開く。"],"a":0,"e":"「すべて満たす」とあるので、①〜③の一つでも欠ければ免除されません。市内の合唱団が入場無料の演奏会を開く場合は、市内で活動し（①）、営利を目的とせず（②）、入場料を取らない（③）ので免除されます。入場料300円の演奏会は③を、市外の合唱団は①を、営利を目的とする会社は②を満たしていません。「すべて」を「いずれか」と読むと、これらも免除されるように見えてしまいます。","p":"使用料が免除される例として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市民ホール 使用料の免除<\/p><\/div><div class=\"mat-doc\">次の①〜③をすべて満たす団体は、使用料を免除します。<br>①みなと市内で活動している<br>②営利を目的としていない<br>③催しの入場料を取らない<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["購入金額2,600円で、離島以外へ配送","購入金額2,400円で、離島へ配送","購入金額3,000円で、離島以外へ配送","購入金額3,000円で、離島へ配送"],"a":2,"e":"3,000円は「以上」に入るので送料無料です。それぞれの合計は、2,600円で離島以外が2,600＋500＝3,100円、2,400円で離島が2,400＋800＝3,200円、3,000円で離島以外が3,000＋0＝3,000円、3,000円で離島が3,000＋800＝3,800円です。最も少ないのは3,000円で離島以外への注文です。離島への配送は、ただし書きにより3,000円以上でも送料800円です。3,000円を「未満」に入れると3,500円になり、判断を誤ります。","p":"支払う合計金額（購入金額＋送料）が最も少なくなる注文として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>通信販売の送料について<\/p><\/div><div class=\"mat-doc\">・購入金額が3,000円以上の場合……送料無料<br>・購入金額が3,000円未満の場合……送料500円<br>ただし、離島への配送は、購入金額にかかわらず送料800円とします。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"joken","q":"","c":["申込みも取消しも、担任を通して行う。","取消しは、申込みとは違って生徒会室に直接届け出る。","取消しは、10月15日までに限って認められる。","申込みは、生徒会室に直接行う。"],"a":1,"e":"「なお」は、前の内容に別の事柄を付け加える言葉です。ここでは、申込み（担任を通す）とは別に、取消しの届け出先（生徒会室に直接）を付け加えています。「申込みも取消しも担任を通す」は付け加えられた取消しの方法を見落としています。「10月15日までに限って」の期限は、申込みの期限であって、取消しの期限は書かれていません。「申込みは生徒会室に直接」は、申込みと取消しの届け出先を入れ替えています。","p":"資料から読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>球技大会 参加申込みについて<\/p><\/div><div class=\"mat-doc\">参加の申込みは、10月15日までに、担任を通して行ってください。なお、申込み後に参加を取り消す場合は、生徒会室に直接届け出てください。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"joken","q":"規約や案内文で使われる「ただし」と「なお」","c":["「ただし」は前の内容の例外や条件を示し、「なお」は別の事柄を付け加える。","「ただし」は別の事柄を付け加え、「なお」は前の内容の例外や条件を示す。","「ただし」も「なお」も、前の内容の例外や条件を示す。","「ただし」も「なお」も、別の事柄を付け加える。"],"a":0,"e":"「ただし」は、前に述べた決まりに例外や条件を付けます（「入館は無料。ただし、特別展は500円」）。「なお」は、前の内容を変えずに、関連する別の事柄を付け加えます（「入館は無料。なお、駐車場はありません」）。「ただしは付け加え、なおは例外」は働きを逆にした誤り、「どちらも例外や条件」「どちらも付け加え」は二つの言葉の違いをなくしてしまった誤りです。「ただし」の後ろは本文より優先して当てはめます。","p":"二つの言葉の働きの説明として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"joken","q":"交通費が8,000円の生徒と、交通費が1,000円の生徒がいる。","c":["3,000円と0円","4,000円と500円","4,000円と0円","3,000円と500円"],"a":3,"e":"8,000円の生徒は、半額が8,000÷2＝4,000円ですが、上限が3,000円なので3,000円です。1,000円の生徒は、「満たない」が基準の数を含まないので、1,000円ちょうどは対象外になりません。1,000÷2＝500円です。「3,000円と0円」は「満たない」に1,000円を含めた誤り、「4,000円と500円」は上限の見落とし、「4,000円と0円」は二つの誤りを重ねたものです。","p":"二人の補助額の組み合わせとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>大会参加の交通費補助（抜粋）<\/p><\/div><div class=\"mat-doc\">・補助額は、1人につき交通費の半額とし、3,000円を上限とする。<br>・交通費が1,000円に満たない者は、補助の対象としない。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"joken","q":"","c":["2時間ちょうど","3時間10分","3時間ちょうど","4時間ちょうど"],"a":2,"e":"2時間ちょうどは「2時間まで」に入るので無料です。3時間ちょうどは、超えた時間が3−2＝1時間なので100円です。3時間10分は、超えた時間が1時間10分で、端数の10分も1時間として数えるので2時間分、200円になります。4時間ちょうどは、超えた時間が2時間で200円です。端数の決まりを読まずに「3時間10分も100円」とする誤りに注意します。","p":"料金が100円になる利用時間として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>駅前駐輪場の料金<\/p><\/div><div class=\"mat-doc\">・利用開始から2時間までは無料です。<br>・2時間を超えた場合は、超えた時間について、1時間ごとに100円をいただきます。1時間に満たない端数は1時間として計算します。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"joken","q":"","c":["80点で、提出物を出していない生徒","80点で、提出物を出した生徒","79点で、提出物を出していない生徒","59点で、提出物を出した生徒"],"a":0,"e":"80点は「80点以上」に入るのでAですが、提出物を出していなければ、ただし書きで一段階下がってBになります。80点で提出物を出した生徒はAのままです。79点は「80点未満」なのでBですが、提出物を出していないのでCに下がります。59点は「60点未満」でCです。境目の数の読みと、ただし書きの当てはめを両方行う必要があります。","p":"評価がBになる生徒として最も適当なものを選べ。","d":"<section class=\"mat-block mat-table\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>小テストの評価<\/p><\/div><div class=\"mat-scroll\"><table class=\"mat-table\"><thead><tr><th scope=\"col\">得点<\/th><th scope=\"col\">評価<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">80点以上<\/th><td>A<\/td><\/tr><tr><th scope=\"row\">60点以上80点未満<\/th><td>B<\/td><\/tr><tr><th scope=\"row\">60点未満<\/th><td>C<\/td><\/tr><\/tbody><\/table><\/div><p class=\"mat-note\">※ただし、提出物を出していない者は、得点にかかわらず評価を一段階下げる（Cの者はCのままとする）。<\/p><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["1階ラウンジで、パンを食べる。","2階の閲覧室で、ペットボトルのお茶を飲む。","1階ラウンジで、紙コップのお茶を飲む。","1階ラウンジで、ペットボトルのお茶を飲む。"],"a":3,"e":"飲食は原則禁止で、ただし書きの例外は、①ふたの閉まる容器に入った飲み物で、②1階ラウンジで飲む場合に「限り」ます。ペットボトルのお茶を1階ラウンジで飲むのは①②をどちらも満たします。パンは飲み物でないので①に外れ、2階の閲覧室は②に外れ、紙コップはふたが閉まらないので①に外れます。「に限り」は、条件に合わないものを認めないという意味です。","p":"きまりに照らして認められる行為として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町図書館 館内での飲食について<\/p><\/div><div class=\"mat-doc\">館内での飲食は禁止します。ただし、ふたの閉まる容器に入った飲み物に限り、1階ラウンジでの飲用を認めます。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["生徒A","生徒B","生徒C","生徒D"],"a":1,"e":"「いずれにも該当する」は、①と②の両方を満たすという意味で、「いずれかに該当する」とは違います。生徒Bは5回（5回以上）、10時間（10時間以上）で、どちらも「以上」なので基準ちょうどでも満たします。生徒Aは②を満たしても①が4回で足りず、生徒Cは①を満たしても②が9時間で足りません。生徒Dはどちらも満たしません。","p":"活動証明書が発行される生徒として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料Ⅰ】<\/b>地域ボランティア 活動証明書の発行<\/p><\/div><div class=\"mat-doc\">次の①・②のいずれにも該当する者に、活動証明書を発行する。<br>①活動に参加した回数が5回以上である<br>②参加した時間の合計が10時間以上である<\/div><\/section><section class=\"mat-block mat-table\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料Ⅱ】<\/b>参加の記録<\/p><\/div><div class=\"mat-scroll\"><table class=\"mat-table\"><thead><tr><th scope=\"col\">生徒<\/th><th scope=\"col\">参加回数<\/th><th scope=\"col\">時間の合計<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">生徒A<\/th><td>4回<\/td><td>12時間<\/td><\/tr><tr><th scope=\"row\">生徒B<\/th><td>5回<\/td><td>10時間<\/td><\/tr><tr><th scope=\"row\">生徒C<\/th><td>6回<\/td><td>9時間<\/td><\/tr><tr><th scope=\"row\">生徒D<\/th><td>3回<\/td><td>8時間<\/td><\/tr><\/tbody><\/table><\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"joken","q":"","c":["大人を含む団体が、午後6時から午後9時まで利用する。","高校生のみの団体が、午後2時から午後5時まで利用する。","高校生のみの団体が、午後4時から午後7時まで利用する。","大学生の団体が、当日に空きがあったので延長し、午前9時から午後1時まで利用する。"],"a":2,"e":"高校生のみの団体が午後4時から7時まで使うと、午後6時以降にかかる（6時〜7時）ので、3に反し認められません。大人を含む団体の午後6時〜9時は、3が当てはまらず、3時間以内で午後9時までに収まります。高校生のみの団体の午後2時〜5時は、3時間以内で午後6時より前に終わります。大学生の団体の4時間は、2のただし書きにより当日に空きがあれば延長できます。「原則として」の例外と、「高校生以下の者のみ」という対象の限定を読み分けます。","p":"規則に照らして認められない利用として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 コミュニティ室の利用規則（抜粋）<\/p><\/div><div class=\"mat-doc\">1 利用時間は、午前9時から午後9時までとする。<br>2 1団体の利用は、原則として1日3時間以内とする。ただし、当日に空きがある場合に限り、延長を認める。<br>3 高校生以下の者のみで構成する団体は、午後6時以降は利用できない。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"tsunagi","q":"「A及びB並びにC」","c":["AとBをひとまとまりにし、そのまとまりとCを並べる。","BとCをひとまとまりにし、Aとそのまとまりを並べる。","A・B・Cの三つを、同じ段階で並べる。","AとCをひとまとまりにし、そのまとまりとBを並べる。"],"a":0,"e":"「及び」は小さいまとまりを、「並びに」は大きいまとまりをつなぎます。したがって「A及びB並びにC」は、（AとB）というまとまりとCを並べる形です。「BとCをひとまとまり」は「及び」と「並びに」の大小を逆にした誤りです。「三つを同じ段階で並べる」は段階の違いを無視した誤りです（同じ段階なら「A、B及びC」と書きます）。「AとCをひとまとまり」は、隣り合っていないAとCをまとめており、言葉の並び順を無視しています。","p":"法令の用法に従うと、この書き方が表す組み立てとして最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"選ぶものが二つの段階に分かれるとき（「AかB」の中から選んだものと、Cとのどちらかを選ぶとき）","c":["小さい選択を「又は」、大きい選択を「若しくは」でつなぐ。","どちらの段階の選択も「又は」でつなぐ。","どちらの段階の選択も「若しくは」でつなぐ。","小さい選択を「若しくは」、大きい選択を「又は」でつなぐ。"],"a":3,"e":"選択が二段階になるときは、小さい選択を「若しくは」、大きい選択を「又は」でつなぎ、「A若しくはB又はC」と書きます。「小さい選択を又は、大きい選択を若しくは」は大小を逆にした誤りで、最もよく見られる取り違えです。「どちらも又は」「どちらも若しくは」は段階を区別していません。段階が一つだけのときは「又は」だけを使い、「若しくは」は「又は」より下の段階があるときにだけ使います。","p":"法令での「又は」と「若しくは」の使い分けとして最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"","c":["「各学級の学級委員」と「副学級委員及び各委員会の委員長」","「各学級の学級委員及び副学級委員」と「各委員会の委員長」","「各学級の学級委員」と「各委員会の委員長」","「副学級委員」と「各委員会の委員長」"],"a":1,"e":"「並びに」は大きいまとまりを、「及び」はその中の小さいまとまりをつなぎます。この条文は（各学級の学級委員及び副学級委員）並びに（各委員会の委員長）と区切れます。「副学級委員及び各委員会の委員長」を一つのまとまりにするのは、区切りの位置を「及び」の前にずらした誤りです。「学級委員」と「委員長」、「副学級委員」と「委員長」を挙げるものは、「及び」でつながれた一方を落としています。「各学級の」は学級委員と副学級委員の両方にかかります。","p":"この条文で「並びに」がつないでいる二つのまとまりとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 生徒会規約（抜粋）<\/p><\/div><div class=\"mat-doc\">第6条 評議会は、各学級の学級委員及び副学級委員並びに各委員会の委員長で構成する。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"","c":["生徒手帳と健康保険証の両方の提示か、申込書の提出のどちらか","生徒手帳か健康保険証の提示と、申込書の提出の両方","生徒手帳か健康保険証の提示か、申込書の提出のどちらか","生徒手帳の提示と、健康保険証の提示か申込書の提出のどちらか"],"a":2,"e":"大きい選択の「又は」で区切ると、（生徒手帳若しくは健康保険証の提示）又は（申込書の提出）となります。「若しくは」はその中の小さい選択なので、結局三つのうちどれか一つでよいことになります。「生徒手帳と健康保険証の両方」は「若しくは」を「両方」と読んだ誤り、「提示と申込書の提出の両方」は「又は」を「両方」と読んだ誤り、「生徒手帳の提示と、健康保険証か申込書」は大きい区切りを「若しくは」の位置に置いた誤りです。","p":"この文が求めていることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町図書館 利用登録のご案内<\/p><\/div><div class=\"mat-doc\">利用登録には、生徒手帳若しくは健康保険証の提示又は保護者の署名のある申込書の提出が必要です。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"","c":["市内に住み、市外の中学校に通う14歳の人","市外に住み、市内の高校に通う16歳の人","市外に住み、市外の高校に通う16歳の人","市外に住み、市内の中学校に通う14歳の人"],"a":1,"e":"「かつ」の前後で大きく区切ると、（市内に住む又は市内の学校に通う）であって、かつ、（15歳以上）となり、両方を満たす必要があります。市外に住み市内の高校に通う16歳の人は当てはまります。14歳の二人は、市内に住むか市内の学校に通っていて前半は満たしますが、後半を満たしません。市外に住み市外の高校に通う16歳の人は、前半を満たしません。「かつ」を「又は」と読むと、ほかの人も当てはまって見えます。","p":"参加資格に当てはまる人として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 青少年スポーツ教室 参加資格<\/p><\/div><div class=\"mat-doc\">参加できるのは、みなと市内に住んでいる者又はみなと市内の学校に通っている者であって、かつ、15歳以上の者とします。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"","c":["飲食・通話のほかにも、迷惑となる行為は禁止される。","飲食・通話の二つだけが禁止され、ほかは禁止されない。","飲食・通話は禁止されず、ほかの迷惑行為が禁止される。","飲食・通話は、迷惑にならない程度なら禁止されない。"],"a":0,"e":"「等」は「など」と同じで、挙げたものは例であり、同じ種類のほかのものも含みます。飲食と通話は「迷惑となる行為」の例なので、それ以外の迷惑行為（大声での会話など）も禁止されます。「二つだけが禁止」は「等」を見落とし、挙げたものだけと読んだ誤りです。「飲食・通話は禁止されず」は例として挙げたものを対象から外した誤りです。「迷惑にならない程度なら禁止されない」は、「迷惑となる」を飲食・通話をしぼる条件と読んだ誤りで、飲食・通話はそれ自体が迷惑となる行為の例として挙げられています。","p":"資料から読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 図書室の利用について<\/p><\/div><div class=\"mat-doc\">図書室内では、飲食、通話等、ほかの利用者の迷惑となる行為を禁止します。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"模擬店を出す学級は、1年生が4学級、2年生が5学級である。","c":["19人","6人","18人","20人"],"a":3,"e":"衛生責任者は学級一つ一つに2名なので、(4＋5)×2＝18人です。学年代表は「それぞれ」なので、1年生と2年生に1名ずつで2人です。あわせて18＋2＝20人です。「19人」は「それぞれ」を見落とし、学年代表を両学年で1名とした数です。「6人」は「各学級」を学年ごとと読み、衛生責任者を2学年×2名＝4人とした数です。「18人」は学年代表を足していない数です。","p":"置かれる衛生責任者と学年代表をあわせた人数として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>文化祭 模擬店のきまり（抜粋）<\/p><\/div><div class=\"mat-doc\">・模擬店を出す各学級は、衛生責任者を2名置くこと。<br>・1年生及び2年生は、それぞれ学年代表を1名置くこと（衛生責任者とは別の者とする）。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"（ア）班長と副班長に、資料を5部ずつ配る。　（イ）班長と副班長に、資料をあわせて5部配る。","c":["（ア）5部、（イ）10部","（ア）10部、（イ）10部","（ア）10部、（イ）5部","（ア）5部、（イ）5部"],"a":2,"e":"「ずつ」は一人当たりの数を表すので、（ア）は5部×2人＝10部です。「あわせて」は合計を表すので、（イ）は二人分の合計が5部です。「（ア）5部、（イ）10部」は「ずつ」と「あわせて」を逆にした誤り、「どちらも10部」は「あわせて」も一人当たりと読んだ誤り、「どちらも5部」は「ずつ」も合計と読んだ誤りです。","p":"（ア）（イ）で配る資料の合計部数の組み合わせとして最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"","c":["8本","4本","6本","3本"],"a":0,"e":"「20分ごと」は20分たつたびに1本発車するという意味で、上りは8時00分、8時20分、8時40分、9時00分の4本です。「それぞれ」なので下りも同じく4本、あわせて8本です。「4本」は「それぞれ」を見落とし、片方の向きだけを数えた数です。「6本」は60÷20＝3本を2倍したもので、始発の便を数え落としています。「3本」は二つの誤りを重ねた数です。","p":"午前8時発の便から午前9時発の便まで（どちらも含む）に、この停留所を発車するバスは、上りと下りをあわせて何本か。最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校前停留所のバス（平日）<\/p><\/div><div class=\"mat-doc\">上り（駅行き）と下り（団地行き）は、それぞれ午前8時ちょうどを始発とし、以後20分ごとに発車します。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"","c":["教材費と会場費が、それぞれ1,500円である。","教材費と会場費の合計が、1,500円である。","教材費が1,500円で、会場費は別に支払う。","会場費が1,500円で、教材費は別に支払う。"],"a":1,"e":"「あわせて」は「合計で」という意味なので、教材費と会場費の合計が1,500円です。「それぞれ1,500円」は「あわせて」を「それぞれ」と取り違え、合計3,000円になると読んでいます。「教材費が1,500円」「会場費が1,500円」で他方を別に払うとするものは、1,500円を一方だけの金額と考え、もう一方を補っています。資料には、1,500円のほかに払うものは書かれていません。","p":"参加費についての説明として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>夏休み 科学講座のお知らせ<\/p><\/div><div class=\"mat-doc\">参加費は、教材費と会場費をあわせて1,500円です。当日、受付でお支払いください。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"「学級担任か部活動顧問のどちらかの承認を得る」か、「保護者の同意書を提出する」かの、どちらかをした者","c":["学級担任又は部活動顧問の承認を得、若しくは保護者の同意書を提出した者","学級担任及び部活動顧問の承認を得、又は保護者の同意書を提出した者","学級担任若しくは部活動顧問の承認を得、又は保護者の同意書を提出した者","学級担任若しくは部活動顧問の承認を得、及び保護者の同意書を提出した者"],"a":2,"e":"選択が二段階なので、小さい選択（担任か顧問か）を「若しくは」、大きい選択（承認か同意書か）を「又は」でつなぎます。「担任又は顧問…、若しくは同意書」は大小を逆にしています。「担任及び顧問の承認」は、担任と顧問の両方の承認が必要になり、内容が変わります。「承認を得、及び同意書を提出」は、承認と同意書の両方が必要になり、「どちらか」になりません。","p":"次の内容を条文にするとき、法令の用法に従って書き表したものとして最も適当なものを選べ。","m":"難易度 ★★★ 発展"},{"g":"tsunagi","q":"","c":["生徒Aのみ","生徒A・生徒B・生徒D","生徒A・生徒B・生徒C","生徒Aと生徒B"],"a":3,"e":"（1）と（2）の両方が必要で、（2）は英語か数学のどちらかが2級以上ならよい、という組み立てです。Aは4.2・英語2級、Bは4.0（以上なので満たす）・数学2級で、ともに候補です。Cは検定は満たしますが3.9で（1）に届きません。Dは4.3でも、準2級・3級はどちらも2級より下です。「Aのみ」は4.0ちょうどを外すか数学検定を数えない誤り、残り二つはCかDを入れた誤りです。","p":"奨学生の候補になる生徒をすべて挙げたものとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料Ⅰ】<\/b>青葉高校 奨学生の候補の条件<\/p><\/div><div class=\"mat-doc\">次の（1）及び（2）の条件をいずれも満たす者を、奨学生の候補とする。<br>（1）評定平均が4.0以上であること<br>（2）英語検定2級以上又は数学検定2級以上を取得していること<\/div><\/section><section class=\"mat-block mat-table\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料Ⅱ】<\/b>希望者の状況<\/p><\/div><div class=\"mat-scroll\"><table class=\"mat-table\"><thead><tr><th scope=\"col\">生徒<\/th><th scope=\"col\">評定平均<\/th><th scope=\"col\">英語検定<\/th><th scope=\"col\">数学検定<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">生徒A<\/th><td class=\"num\">4.2<\/td><td>2級<\/td><td>なし<\/td><\/tr><tr><th scope=\"row\">生徒B<\/th><td class=\"num\">4.0<\/td><td>なし<\/td><td>2級<\/td><\/tr><tr><th scope=\"row\">生徒C<\/th><td class=\"num\">3.9<\/td><td>準1級<\/td><td>2級<\/td><\/tr><tr><th scope=\"row\">生徒D<\/th><td class=\"num\">4.3<\/td><td>準2級<\/td><td>3級<\/td><\/tr><\/tbody><\/table><\/div><p class=\"mat-note\">※検定の級は、上から順に準1級・2級・準2級・3級<\/p><\/section>","m":"難易度 ★★★ 発展"},{"g":"tsunagi","q":"「1年生及び2年生は、それぞれ第1体育館及び第2体育館に集合すること。」","c":["1年生も2年生も、第1体育館に集合する。","1年生は第1体育館に、2年生は第2体育館に集合する。","1年生は第2体育館に、2年生は第1体育館に集合する。","1年生も2年生も、第2体育館に集合する。"],"a":1,"e":"「それぞれ」で二つの組を並べるときは、挙げた順に対応させます。1年生は第1体育館、2年生は第2体育館です。「1年生は第2、2年生は第1」は対応を逆にした誤りです。両学年が同じ体育館に集まるとするものは、「それぞれ」が一つずつの対応を表していることを見落としています。","p":"規約での言葉の使い方に従うと、この指示の内容として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"生徒が30人の学級が2学級ある。","c":["非常食180食と飲料水48本","非常食180食と飲料水24本","非常食90食と飲料水48本","非常食90食と飲料水24本"],"a":0,"e":"生徒は30×2＝60人なので、非常食は60×3＝180食です。飲料水は1学級につき24本ずつなので24×2＝48本です。「180食と24本」は飲料水の「ずつ」を読み落とし、24本を全体の数とした誤りです。「90食と48本」は非常食を1学級分（30×3）だけ数えた誤りです。「90食と24本」は、両方を1学級分で済ませた誤りです。「ずつ」の前の「何につき」を確かめてから掛け算します。","p":"配布する非常食と飲料水の数の組み合わせとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>防災訓練 備品の配布<\/p><\/div><div class=\"mat-doc\">非常食は生徒1人につき3食ずつ、飲料水は1学級につき24本ずつ配布する。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"校外学習に参加する生徒は35人である。","c":["5人","4人","6人","3人"],"a":2,"e":"35人は10人の組が3つと端数5人です。端数にも引率者を付けるので引率者は3＋1＝4人、これとは別に責任者が2人いるので、あわせて6人です。「5人」は端数を切り捨て、引率者を3人とした数（3＋2）です。「4人」は「これとは別に」を読み落とし、責任者を足していない数です。「3人」は二つの誤りを重ねた数です。","p":"引率者と責任者をあわせた人数として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>校外学習の引率について<\/p><\/div><div class=\"mat-doc\">生徒10人ごとに、引率者を1人付ける。10人に満たない端数が出た場合は、その端数についても引率者を1人付ける。これとは別に、全体の責任者を2人置く。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"","c":["調査書か推薦書のどちらかを提出し、面接も受ける。","調査書と推薦書を提出するか、面接を受けるかのどちらか一方をする。","調査書を提出し、推薦書の提出か面接のどちらかを選ぶ。","調査書と推薦書を提出し、面接も受ける。"],"a":3,"e":"「及び」「並びに」はどちらも並べる（全部）言葉です。（調査書及び推薦書の提出）並びに（面接）なので、三つとも必要です。「調査書か推薦書のどちらか」は「及び」を、「提出するか面接を受けるかのどちらか」は「並びに」を、選ぶ言葉と取り違えています。「推薦書の提出か面接のどちらか」は、推薦書を面接の側のまとまりに入れ、さらに選ぶ言葉と読んでいます。選ぶ言葉は「又は」「若しくは」です。","p":"出願者がしなければならないこととして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>推薦選抜の出願について（抜粋）<\/p><\/div><div class=\"mat-doc\">推薦選抜を受ける者は、調査書及び推薦書の提出並びに面接が必要である。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tsunagi","q":"","c":["保護者が窓口に来所して申し込む。","本人の友人が窓口に来所して申し込む。","保護者が電話で申し込む。","本人が電子メールで申し込む。"],"a":0,"e":"大きい選択の「又は」で区切ると、（本人若しくは保護者が窓口に来所）又は（郵送）の二通りです。窓口に来られるのは「本人若しくは保護者」なので、保護者の来所は認められます。友人は来所できる人に入っていません。電話と電子メールは、窓口にも郵送にも当たりません。方法の選択と、来所する人の選択が二段階になっていることを読み取ります。","p":"認められる申込みの方法として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 夏休み工作教室 申込み方法<\/p><\/div><div class=\"mat-doc\">申込みは、本人若しくは保護者が窓口に来所して行い、又は郵送により行ってください。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"","c":["一般図書4冊、雑誌6冊、CD2点","一般図書6冊、雑誌4冊、CD1点、DVD1点","一般図書8冊、雑誌3冊、DVD1点","一般図書5冊、雑誌5冊、CD2点、DVD1点"],"a":1,"e":"「一般図書6冊、雑誌4冊、CD1点、DVD1点」は、図書と雑誌の合計6＋4＝10冊（10冊まで）、雑誌4冊（5冊まで）、CDとDVDの合計1＋1＝2点（2点まで）で、すべて満たします。「雑誌6冊」の組は合計10冊でも、ただし書きの5冊を超えます。「一般図書8冊、雑誌3冊」は8＋3＝11冊で10冊を超えます。「CD2点、DVD1点」の組は2＋1＝3点で超えます。「あわせて」を「それぞれ」と読むと、11冊や3点の組も認められるように見えます。","p":"一度に借りることが認められる組み合わせとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>南町図書館 貸出のきまり<\/p><\/div><div class=\"mat-doc\">・一般図書及び雑誌は、あわせて10冊まで借りられます。ただし、雑誌は5冊までです。<br>・CD及びDVDは、これとは別に、あわせて2点まで借りられます。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"tsunagi","q":"","c":["学年主任と副担任の両方に届け出れば、教科担当には届け出なくてよい。","学年主任か副担任のどちらかに届け出れば、教科担当には届け出なくてよい。","学年主任と副担任の両方と、教科担当に届け出なければならない。","学年主任か副担任のどちらかと、教科担当に届け出ればよい。"],"a":3,"e":"ただし書きで代わりになるのは「学級担任への届出」だけで、教科担当への届出はそのまま必要です。また、「学年主任又は副担任」なので、どちらか一人でよいです。「両方に届け出れば教科担当はいらない」は「又は」を両方と読み、教科担当の届出もなくした誤りです。「どちらかに届け出れば教科担当はいらない」は、代わりになる範囲を教科担当にまで広げた誤りです。「両方と教科担当に届け出なければならない」は「又は」を「及び」と取り違えています。","p":"学級担任が不在のときの届出について、きまりの内容に合うものとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>早退の手続き（抜粋）<\/p><\/div><div class=\"mat-doc\">早退する生徒は、学級担任及び次の時間の教科担当に届け出なければならない。ただし、学級担任が不在のときは、学年主任又は副担任に届け出ることで、学級担任への届出に代えることができる。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tsunagi","q":"本を2回のお会計に分けて買い、1回目は650円、2回目は550円（どちらも税込）だった。","c":["6ポイント","7ポイント","5ポイント","3ポイント"],"a":2,"e":"お会計ごとに計算します。1回目は650÷200＝3あまり50で3ポイント、2回目は550÷200＝2あまり150で2ポイント、合計5ポイントです。「6ポイント」は二つをあわせた1,200÷200＝6と計算した誤りで、資料の二つめの決まりに反します。「7ポイント」は端数を切り上げた（4＋3）誤り、「3ポイント」は1回目の分しか数えていない誤りです。","p":"もらえるポイントの合計として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町書店 ポイントサービス<\/p><\/div><div class=\"mat-doc\">・1回のお会計につき、税込金額200円ごとに1ポイントを差し上げます。200円に満たない端数は切り捨てます。<br>・お会計を分けた場合、それぞれの金額をあわせて計算することはしません。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"tetsuzuki","q":"","c":["団体での利用は、申請書を出したうえで市の許可を受けて、初めてできる。","団体での利用は、申請書を出しさえすれば、市の許可を待たずにできる。","代表者の変更は、届出書を出したうえで市の許可を受けて、初めて認められる。","代表者の変更は、利用日の1か月前までに届け出なければならない。"],"a":0,"e":"「申請」は許可などを求めて願い出ることで、相手の許可があって初めて認められます。資料にも「市の許可を受けてください」とあるので、団体での利用には申請書の提出と許可の両方が要ります。「申請書を出しさえすれば」は申請を届出のように扱っています。代表者の変更は「届出」で、知らせるだけなので許可を待つものではありません。「1か月前まで」は利用の申請の期限で、変更の届出には期限が書かれていません。","p":"資料から読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 市民体育館の利用のきまり（抜粋）<\/p><\/div><div class=\"mat-doc\">■団体での利用<br>団体で体育館を利用するときは、利用日の1か月前までに所定の利用申請書を提出し、市の許可を受けてください。<br>■登録内容の変更<br>登録団体の代表者や連絡先が変わったときは、変更届出書を提出してください。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"","c":["当日の朝は連絡せず、登校した日に所定の用紙に記入して担任に出す。","当日の朝に学校へ電話し、登校した日に所定の用紙に記入して担任に出す。","当日の朝に学校へ電話し、登校した日に便箋に同じ項目を書いて担任に出す。","当日の朝に学校へ電話したので、登校した日に欠席届は出さない。"],"a":1,"e":"急に欠席するときは、当日の朝に電話で連絡し、登校した日に欠席届を出します。欠席届は「所定の用紙」、つまり職員室前の棚にある決められた用紙に書くので、電話をしたうえで所定の用紙を担任に出すものが正解です。朝に連絡しないものは、電話の手順を見落としています。便箋に書くものは、項目が同じなら何に書いてもよいと「所定の」を取り違えています。欠席届を出さないものは、電話で届けの代わりになると考えています。","p":"掲示に照らして、朝に熱が出て急に欠席した生徒の手続きとして認められるものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【掲示】<\/b>欠席届の出し方<\/p><\/div><div class=\"mat-doc\">欠席届は、所定の用紙に記入し、担任に提出してください。<br>・用紙は、職員室前の棚に置いてあります。<br>・急に欠席するときは、当日の朝に学校へ電話で連絡し、欠席届は登校した日に提出してください。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tetsuzuki","q":"生徒Aは、英語読解と古典文法の2講座を受講する。初回の講座の日に納める金額について。","c":["英語読解も古典文法も、3,000円ずつ納める。","英語読解も古典文法も、4,200円ずつ納める。","英語読解は3,000円、古典文法は4,200円を納める。","英語読解は4,200円、古典文法は3,000円を納める。"],"a":2,"e":"「別途」は「それとは別に」という意味で、その費用が受講料に含まれていないことを表します。英語読解は教材費が受講料に含まれるので3,000円、古典文法は受講料に教材費を足して3,000＋1,200＝4,200円です。「どちらも3,000円」は、「別途」を「含む」と同じに読んでいます。「どちらも4,200円」は、反対に「含む」の講座にも教材費を足しています。「英語読解は4,200円、古典文法は3,000円」は、「含む」と「別途」を逆に当てはめています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>青葉高校 夏期講習<\/p><\/div><div class=\"mat-doc\">■受講料：1講座 3,000円<br>■教材費<br>・英語読解：受講料に含む<br>・古典文法：別途1,200円<br>※受講料と教材費は、初回の講座の日に受付で納めてください。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tetsuzuki","q":"吹奏楽部の掲示「入部の申込みは《随時》受け付けます。」","c":["決まった期間ごとに、くり返し受け付ける。","状況に合わせて、担当者の判断で受け付ける。","毎日、決まった時刻に受け付ける。","期間や日を限らず、いつでも受け付ける。"],"a":3,"e":"「随時」は「その時々に・いつでも」の意味で、受け付ける日や期間を限らないことを表します。「決まった期間ごとにくり返し」は「定期」の意味です。「状況に合わせて担当者の判断で」は、その場に合わせて判断するという「適宜」と混同しています。「毎日決まった時刻に」は「定時」の意味です。どれも受付の時期についての言葉ですが、「いつでもよい」を表すのは「随時」だけです。","p":"傍線部の意味として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"tetsuzuki","q":"","c":["水分は、作業の途中でも、各自が必要に応じてとってよい。","水分は、午前10時30分の休憩のときに、全員そろってとる。","水分は、休憩の時刻にだけ、各自が必要なだけとる。","休憩は、作業の途中でも、各自が必要に応じてとってよい。"],"a":0,"e":"「適宜」は「その場の状況に合わせて、各自が判断して」という意味です。お知らせは「作業中は」適宜水分をとるように言っているので、作業の途中でも各自が必要に応じてとってよいものが正解です。「休憩のときに全員そろって」は、休憩の決まりと水分の決まりを混ぜています。「休憩の時刻にだけ」は、「作業中は」を見落としています。休憩は「午前10時30分に全員そろって」と決まっているので、各自の判断でとる「適宜」は休憩には当てはまりません。","p":"お知らせの内容に合うものとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【お知らせ】<\/b>地域清掃ボランティア 当日の注意<\/p><\/div><div class=\"mat-doc\">・集合は午前9時、北町公園の入口です。<br>・作業中は、各自、適宜水分をとってください。<br>・休憩は、午前10時30分に全員そろってとります。<br>・ごみ袋がいっぱいになったら、係に申し出て新しい袋を受け取ってください。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"","c":["市外に住んでいる70歳の人","市内に住んでいる高校生","市内に住んでいる70歳の人","障害者手帳を持つ人に付き添う2人目の介助者"],"a":2,"e":"「免除」は料金を払わなくてよいこと、「該当する」は条件に当てはまることです。市内在住で65歳以上という条件に当てはまる、市内に住む70歳の人が正解です。市外に住む70歳の人は、年齢は満たしても「市内在住」に当てはまりません。高校生は200円に安くなるだけで、免除の条件には入っていません。介助者は「1名」までなので、2人目は当てはまりません。","p":"料金表に照らして、料金を払わなくてよい人として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【料金表】<\/b>みなと市民プール<\/p><\/div><div class=\"mat-doc\">■料金（1回）<br>一般 400円／高校生 200円／中学生以下 100円<br>■料金の免除<br>次のいずれかに該当する方は、料金を免除します。<br>・市内在住の65歳以上の方<br>・障害者手帳をお持ちの方と、その介助者1名<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tetsuzuki","q":"","c":["準部員は、正部員とまったく同じに扱われ、部長の選挙にも立候補できる。","準部員は、部長の選挙への立候補を除いて、正部員と同じように扱われる。","準部員は、正部員より一段低い扱いで、正部員と同じようには扱われない。","準部員は、部長の選挙には立候補できるが、それ以外は正部員と違う扱いになる。"],"a":1,"e":"決まりの文で「AはBに準ずる」は、「AはBと同じように扱う」という意味です。第7条のただし書きで、部長の選挙への立候補だけが除かれているので、「立候補を除いて、正部員と同じように扱われる」が正解です。「まったく同じ」「立候補もできる」はただし書きを見落としています。「一段低い扱い」は「準ずる」を「劣る」の意味に取っています。「部長の選挙には立候補できるが、それ以外は正部員と違う扱い」は、例外と原則を逆にしています。","p":"部則から読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 写真部 部則（抜粋）<\/p><\/div><div class=\"mat-doc\">第3条 部員は、正部員及び準部員とする。<br>第4条 準部員は、ほかの部に主として所属し、写真部の活動にも参加する者とする。<br>第7条 準部員の取扱いは、正部員に準ずる。ただし、部長の選挙に立候補することはできない。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"高校生のBさん、Bさんの母、小学生の弟の3人で参加し、3人とも飲み物を希望する。受付で払う金額の合計はいくらか。","c":["800円","1,000円","1,200円","1,300円"],"a":3,"e":"参加費は「一律」なので、Bさんも母も同じ1人500円です。弟は小学生なので参加費が「免除」されます。飲み物代は「別途」、つまり参加費とは別に1人100円かかり、3人とも希望するので300円です。合計は500×2＋100×3＝1,300円です。800円は、「一律500円」を2人まとめて500円と取っています（500＋300）。1,000円は、飲み物代が参加費に含まれると読んでいます。1,200円は、免除を飲み物代にまで広げ、弟の100円を除いています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>北町 夏の交流会<\/p><\/div><div class=\"mat-doc\">■日時：8月2日 午後6時から<br>■会場：北町公民館 ホール<br>■参加費：一律500円（小学生以下は免除）<br>■飲み物代：希望する方のみ、別途1人100円<br>※参加費と飲み物代は、当日、受付でお支払いください。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"吹奏楽部が負担する会場費はいくらか。","c":["36,000円","30,000円","24,000円","1,200円"],"a":0,"e":"「按分」は、基準となる数（ここでは出演者数）の割合に応じて分けることです。出演者は合わせて30＋20＝50人なので、吹奏楽部の分は60,000×30÷50＝36,000円です。30,000円は、2つの部で半分ずつにした額で、按分を「等分」と取り違えています。24,000円は合唱部の分（60,000×20÷50）です。1,200円は1人あたりの額（60,000÷50）です。","p":"資料に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>合同演奏会の費用の分担（吹奏楽部・合唱部の話し合いのまとめ）<\/p><\/div><div class=\"mat-doc\">・会場費60,000円は、両部の出演者数で按分する。<br>・出演者数：吹奏楽部 30人、合唱部 20人<br>・プログラムの印刷代は、吹奏楽部が負担する。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"","c":["市内の高校に在学していて、講座が主催者の都合で中止になった人","市外の高校に在学していて、自分の都合で講座を欠席した人","市外の高校に在学していて、講座が主催者の都合で中止になった人","市外の高校に在学していて、講座を最後まで受講した人"],"a":2,"e":"「還付」は、いったん納めたお金を返すこと、「免除」は、はじめから納めなくてよいことです。市外の高校生は受講料を納めているので、主催者の都合で中止になれば還付されます。市内の高校生は免除されていて何も納めていないので、中止になっても返すものがありません。自分の都合で欠席した人は、案内に「還付しません」とあります。最後まで受講した人は、還付の場合に当てはまりません。","p":"案内に照らして、受講料が還付される人として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>みなと市 市民講座「はじめての手話」<\/p><\/div><div class=\"mat-doc\">■受講料：3,000円（申込みのときに納めてください）<br>■市内の高校に在学している方は、受講料を免除します。<br>■主催者の都合で講座が中止になった場合は、納めた受講料を還付します。受講者の都合で欠席した場合は、還付しません。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"tetsuzuki","q":"","c":["新しい生徒証を生徒が受け取るのは、4月1日である。","新しい生徒証を生徒が受け取るのは、4月8日である。","新しい生徒証は、4月8日の日付で作られる。","4月1日から4月7日までの間は、事務室で新しい生徒証を受け取れる。"],"a":1,"e":"「発行」は証明書などを作って出すこと、「交付」は相手に手渡すことです。生徒証は4月1日付で発行（作成）され、生徒に交付される（手渡される）のは4月8日なので、生徒が受け取るのは4月8日です。「4月1日に受け取る」は発行と交付を同じと取っています。「4月8日の日付で作られる」は反対に、交付の日を発行の日と取っています。4月7日までに事務室で受け取れるのは在籍証明書で、生徒証ではありません。","p":"お知らせから読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【お知らせ】<\/b>新しい生徒証について<\/p><\/div><div class=\"mat-doc\">新しい生徒証は、4月1日付で発行します。<br>各自への交付は、4月8日の始業式の日に、ホームルームで行います。<br>4月1日から4月7日までの間に生徒証が必要な場合は、事務室で在籍証明書を受け取ってください。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"利用カードの有効期間が満了した後、更新をしないまま2週間が過ぎてから窓口に来た利用者について。","c":["窓口で更新すれば、今のカードで本を借りられる。","今のカードは、交付の日から効力がなかったことになる。","カードは作り直せず、本を借りることはできない。","今のカードでは借りられないが、申し込めば作り直せる。"],"a":3,"e":"有効期間が満了したときに更新していないので、カードは「失効」しています。失効したカードでは借りられませんが、新たに申し込めば作り直せます。更新は「満了する日まで」なので、満了後に更新はできません。「交付の日から効力がなかった」は、期限が来た時から効力を失う「失効」を、はじめから効力がない「無効」と取り違えています。「作り直せない」は最後の項目を見落としています。","p":"資料に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町図書館 利用カードのきまり（抜粋）<\/p><\/div><div class=\"mat-doc\">・利用カードの有効期間は、交付の日から3年間です。<br>・更新は、有効期間が満了する日の1か月前から満了する日までに、窓口で行えます。<br>・更新をしないまま有効期間が満了したカードは、失効します。失効したカードでは、本を借りることはできません。<br>・失効した後でも、新たに申し込めば、カードを作り直すことができます。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"","c":["所定の投票用紙を用いない投票は、はじめから票として数えない。","所定の投票用紙を用いない投票も、委員会が取り消すまでは票として数える。","資格を欠いていた当選人の当選は、委員会が取り消さなくても、はじめから効力がない。","資格を欠いていた当選人の当選は、それが分かった後も、次の選挙まで効力を失わない。"],"a":0,"e":"「無効」は、はじめから効力が生じないことです。所定の用紙を用いない投票は第8条で無効とされるので、はじめから票として数えません。無効の投票は取り消す手続きを待つものではないので、「委員会が取り消すまでは票として数える」は、無効と取消しを混同しています。一方、第9条の当選は、委員会が「取り消す」ことで効力を失うものです。「取り消さなくても、はじめから効力がない」は、取消しの手続きがなくても初めから無効としている点が誤りです。「次の選挙まで効力を失わない」は、資格の欠けが分かれば取り消すという第9条に反します。","p":"規程から読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 生徒会選挙規程（抜粋）<\/p><\/div><div class=\"mat-doc\">第8条 次の各号のいずれかに該当する投票は、無効とする。<br>（1）所定の投票用紙を用いないもの<br>（2）候補者でない者の氏名を書いたもの<br>第9条 当選人が立候補の資格を欠いていたことが、当選の後に分かったときは、選挙管理委員会は、その当選を取り消す。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"tetsuzuki","q":"卒業生本人が窓口に来られないため、本人の家族が代わりに申し込む。","c":["家族が書いた委任状と、家族の運転免許証を持って申し込む。","本人が書いた委任状と、本人の運転免許証を持って申し込む。","本人が書いた委任状と、家族の運転免許証を持って申し込む。","委任状は持たずに、家族の運転免許証を持って申し込む。"],"a":2,"e":"「委任」は本人が手続きをほかの人に任せることで、委任状は任せる側の本人が書きます。「代理人」はここでは家族なので、本人確認書類は代理人である家族のものが要ります。よって、本人が書いた委任状と家族の運転免許証が正解です。家族が書いた委任状は、任せる人と任される人を取り違えています。本人の運転免許証は、確認するのが代理人の身元であることを見落としています。委任状を持たないものは、2点のうち1点が欠けています。","p":"お知らせに照らして、認められる申込みとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【お知らせ】<\/b>卒業証明書の申込み（事務室）<\/p><\/div><div class=\"mat-doc\">卒業証明書の申込みは、本人が事務室の窓口で行ってください。<br>本人が来られない場合は、代理人が申し込むこともできます。その場合は、次の2点を持ってきてください。<br>・本人が記入した委任状<br>・代理人の本人確認書類（運転免許証など）<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"申込みの書類でよく見る「委任状」とは、どのような文書か。","c":["代理人が、本人に代わって書く申込書","本人が、手続きを他の人に任せたと示す文書","本人が、手続きを自分で行うと約束した文書","役所などが、本人であることを証明する文書"],"a":1,"e":"「委任」は、ある事務や手続きをほかの人に任せることです。委任状は、本人が「この手続きをこの人に任せた」と示す文書で、本人が書きます。「代理人が書く申込書」は、書く人を代理人と取り違えています。「自分で行うと約束した文書」は、任せることと反対の内容です。「本人であることを証明する文書」は、運転免許証などの本人確認書類と混同しています。","p":"最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"tetsuzuki","q":"利用証をなくした人が、新しい利用証を受け取るためにすることは何か。","c":["最初と同じ申請書を出し、もう一度審査を受ける。","再交付申請書を出す。手数料はかからない。","なくしたことを届け出て、手数料300円を納める。","再交付申請書を出し、手数料300円を納める。"],"a":3,"e":"「交付」は相手に手渡すこと、「再交付」はなくしたときなどにもう一度手渡すことです。案内では、再交付申請書の提出と手数料300円の納付が必要で、その場で交付されます。最初と同じ申請書で審査を受け直すのは、はじめて利用するときの手続きと取り違えています。「手数料はかからない」は手数料を見落としています。「届け出て」は、書類を出して交付を求める申請を、知らせるだけの届出と取り違えています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>みなと駅前 自転車駐車場の定期利用<\/p><\/div><div class=\"mat-doc\">・定期利用を希望する方は、所定の申請書を窓口に提出してください。審査のうえ、利用を承認した方に利用証を交付します。<br>・利用証をなくしたときは、再交付申請書を提出し、手数料300円を納めてください。新しい利用証をその場で交付します。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"tetsuzuki","q":"","c":["カヌーに参加する生徒が納める費用は、合わせて63,000円である。","現地での昼食代は、積立金とは別に納める必要がある。","カヌーに参加しない生徒が納める費用は、60,000円である。","おこづかいは、上限の範囲内で各自が判断して用意する。"],"a":1,"e":"昼食代は「積立金に含みます」とあるので、別に納める必要はありません。これが適当でないものです。「別途」なのはカヌーの費用なので、昼食代とカヌーの費用を取り違えています。積立金は「一律」で全員60,000円、カヌーに参加する生徒は別途3,000円を納めるので60,000＋3,000＝63,000円です。おこづかいは「適宜」、つまり各自が判断して用意し、上限は5,000円です。","p":"お知らせの内容として適当でないものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【お知らせ】<\/b>2年生 研修旅行の費用<\/p><\/div><div class=\"mat-doc\">■積立金：一律60,000円<br>・現地での昼食代は、積立金に含みます。<br>・希望者だけが参加する体験活動（カヌー）の費用3,000円は、別途集めます。<br>・おこづかいは、各自で適宜用意してください（上限5,000円）。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"北町が負担する額はいくらか。","c":["54,000円","37,500円","45,000円","30,000円"],"a":2,"e":"まず出店料を差し引きます。5,000×3＝15,000円なので、残りは90,000−15,000＝75,000円です。これを世帯数で按分するので、北町は75,000×300÷(300＋200)＝45,000円です。54,000円は、出店料を差し引かずに90,000円を按分した額（90,000×300÷500）です。37,500円は、残りを半分ずつにした額で、按分を等分と取り違えています。30,000円は南町の分（75,000×200÷500）です。","p":"資料に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町・南町 合同夏祭りの費用の分担<\/p><\/div><div class=\"mat-doc\">・祭りの費用は、合計90,000円である。<br>・模擬店を出す団体は、出店料として一律5,000円を負担する（今年は3団体）。<br>・残りの額は、北町と南町の世帯数で按分する。<br>・世帯数：北町 300世帯、南町 200世帯<br>※北町・南町は、模擬店を出さない。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"tetsuzuki","q":"","c":["生徒証は受付で見せるだけにし、入室票は記入して受付に渡す。","生徒証は受付に預けておき、入室票は記入して受付に渡す。","生徒証は受付で見せるだけにし、入室票は記入して手元に置く。","生徒証は受付で見せるだけにし、入室票は退室のときに受付に渡す。"],"a":0,"e":"「提示」は相手に見せること、「提出」は差し出して相手に渡すことです。生徒証は見せるだけ、入室票は記入して受付に渡すものが正解です。生徒証を預けるのは、提示を提出と取り違えています。入室票を手元に置くのは、反対に提出を提示のように扱っています。入室票を退室のときに渡すのは、入室の手続きと退室の手続きを混同しています。","p":"掲示に合った手続きとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【掲示】<\/b>北町図書館 学習室の利用<\/p><\/div><div class=\"mat-doc\">学習室を利用するときは、次の手続きをしてください。<br>・受付で生徒証を提示する。<br>・入室票に氏名と利用時間を記入し、受付に提出する。<br>・退室するときは、受付に声をかける。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"tetsuzuki","q":"次の4つの文は、いずれもお金に関する言葉を使っている。","c":["払いすぎていた税金が、手続きの後で還付された。","収入から一定の額を控除して、税金の額を計算した。","市内の高校生なので、講座の受講料を免除された。","まだ納めていない受講料を、申請して還付された。"],"a":3,"e":"「還付」は、いったん納めたお金などを返すことです。まだ納めていない受講料には返すものがないので、この使い方は適当ではありません。はじめから払わなくてよいことは「免除」と言います。払いすぎた税金が返されるのは「還付」の典型的な使い方です。「控除」は、ある額から一定の額を差し引くことで、収入から差し引いて税金を計算する使い方は正しいです。条件に当てはまり受講料を払わなくてよくなるのは「免除」で正しいです。","p":"言葉の使い方が適当でないものを選べ。","m":"難易度 ★★★ 発展"},{"g":"kigen","q":"募集要項「対象：《満》18歳以上の方」","c":["生まれた年を1歳とし、正月が来るたびに1つ加える数え方","誕生日が来たかどうかにかかわらず、今年から生まれた年を引いて数える数え方","生まれた日を起点に、実際に過ぎた年数で数える数え方","その年度の4月1日の年齢を、1年間通して使う数え方"],"a":2,"e":"「満〜歳」は、生まれた日を起点に、実際に過ぎた年数で数える年齢です。法令では、誕生日の前日が終わる時に1つ加わります。「正月が来るたびに1つ加える」のは、生まれた年を1歳とする「数え年」です。「今年から生まれた年を引く」数え方は、その年の誕生日がまだ来ていない人を1歳多く数えてしまいます。「4月1日の年齢を1年間通して使う」のは、学年を決めるときの考え方と混同しています。","p":"傍線部の「満」が表す年齢の数え方として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"kigen","q":"12月1日に拾われた忘れ物について。","c":["12月20日までは受け取れ、12月21日以降は処分されることがある。","12月21日までは受け取れ、12月22日以降は処分されることがある。","12月19日までは受け取れ、12月20日以降は処分されることがある。","12月20日までは受け取れ、12月21日以降も処分されることはない。"],"a":0,"e":"「〜の日から起算して」は、その日を1日目として数えます。12月1日を1日目とすると、20日目は12月20日（1＋20−1＝20）なので、保管は20日まで、21日以降は処分されることがあります。「21日まで」は、法令の原則（初日不算入）を当てはめて拾われた日を数えなかった誤りです。「19日まで」は、20日目にあたる最後の日を保管期間から外しています。「処分されることはない」は、3つ目の項目を見落としています。","p":"掲示に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【掲示】<\/b>忘れ物の保管について（事務室）<\/p><\/div><div class=\"mat-doc\">校内で拾われた忘れ物は、事務室で保管します。<br>・保管期間は、拾われた日から起算して20日間です。<br>・保管期間を過ぎた忘れ物は、処分することがあります。<br>・受け取るときは、生徒証を提示してください。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"11月2日に取消しの通知を受けた者が、意見を述べられる期間はどれか。","c":["11月2日を1日目として数え、11月11日まで","11月3日を1日目として数え、11月12日まで","11月3日を1日目として数え、11月13日まで","11月2日を1日目として数え、11月12日まで"],"a":1,"e":"第15条のとおり初日（通知を受けた11月2日）は数えず、翌日の11月3日を1日目とします。10日目は3＋10−1＝12で、11月12日までです。「11月2日を1日目として11日まで」は、初日を数えています。「11月13日まで」は、10日目の次の日まで含めてしまっています。「11月2日を1日目として12日まで」は、初日を数えたうえで11日分を数えています。","p":"条例に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 自転車駐車場条例（抜粋）<\/p><\/div><div class=\"mat-doc\">第9条 利用の承認を取り消された者は、取消しの通知を受けた日から10日以内に、市長に対して意見を述べることができる。<br>第15条 この条例に定める期間の計算は、法令の原則のとおり、初日を算入しない。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"10月5日に一般の図書と雑誌を1冊ずつ借りた。それぞれの返却期限の組み合わせはどれか。","c":["一般の図書は10月19日、雑誌は10月12日","一般の図書は10月11日、雑誌は10月18日","一般の図書は10月18日、雑誌は10月12日","一般の図書は10月18日、雑誌は10月11日"],"a":3,"e":"この案内は「貸出日を含めて」と数え方を決めているので、10月5日を1日目とします。一般の図書は14日目の10月18日（5＋14−1）、雑誌は7日目の10月11日（5＋7−1）です。「19日と12日」は、貸出日を数えずに足しています。「11日と18日」は、図書と雑誌の期間を取り違えています。「18日と12日」は、雑誌だけ貸出日を含めずに数えています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>北町図書館 貸出のきまり<\/p><\/div><div class=\"mat-doc\">・一般の図書：1人5冊まで。貸出期間は、貸出日を含めて14日間です。<br>・雑誌：1人2冊まで。貸出期間は、貸出日を含めて7日間です。<br>・返却期限を過ぎた場合は、新たな貸出しを停止することがあります。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"kigen","q":"10月20日に、AコースとBコースの両方に申し込んだ。割引を受けられるのはどれか。","c":["Aコースだけ","Bコースだけ","AコースとBコースの両方","どちらも受けられない"],"a":0,"e":"「以前」は基準の日を含み、「より前」は基準の日を含みません。Aコースの「10月20日以前」には20日も入るので割引を受けられますが、Bコースの「10月20日より前」は19日までなので、20日の申込みは割引になりません。「Bコースだけ」は、2つの言葉の意味を逆に取っています。「両方」は「より前」も20日を含むと考えています。「どちらも受けられない」は「以前」も20日を含まないと考えています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>青葉高校 公開講座の早期申込み割引<\/p><\/div><div class=\"mat-doc\">■受講料：各コース 3,000円<br>■Aコース（書道）：10月20日以前に申し込んだ方は、1,000円引きとします。<br>■Bコース（写真）：10月20日より前に申し込んだ方は、1,000円引きとします。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"12月20日の予約を取り消す。全額の返金を受けられる最も遅い日はいつか。","c":["12月16日","12月17日","12月18日","12月19日"],"a":1,"e":"例に「利用日が5日なら、2日まで」とあるので、「3日前」は利用日の日付から3を引いた日です。20−3＝17で、12月17日までに取り消せば全額返金されます。12月16日は、3日前の日を含めていません。12月18日は、利用日の20日を1日目として20日・19日・18日と3日を数えています。12月19日は、半額返金の「前日まで」と取り違えています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>北町公民館 会議室の予約の取消し<\/p><\/div><div class=\"mat-doc\">予約を取り消す場合の返金は、次のとおりです。<br>・利用日の3日前まで：利用料の全額を返金（例：利用日が5日なら、2日まで）<br>・利用日の前日まで：利用料の半額を返金<br>・利用日の当日：返金なし<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"2016年4月1日生まれの子どもと、2016年4月2日生まれの子どもについて。","c":["4月1日生まれも4月2日生まれも、対象にならない。","4月1日生まれも4月2日生まれも、対象になる。","4月1日生まれは対象になり、4月2日生まれは対象にならない。","4月1日生まれは対象にならず、4月2日生まれは対象になる。"],"a":2,"e":"年齢は誕生日の前日が終わる時に加わります。2016年4月1日生まれの子どもは、2026年3月31日が終わる時に満10歳に達するので、「3月31日までに」に入り対象になります。4月2日生まれの子どもが満10歳に達するのは4月1日が終わる時で、3月31日までには達しないので対象外です。「どちらも対象にならない」は、誕生日の当日に1つ加わると考えています。「どちらも対象」は4月2日生まれも3月中に10歳になると考え、「4月1日生まれは対象にならず、4月2日生まれは対象になる」は2人を逆にしています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>みなと市 ジュニア科学教室（2026年度）<\/p><\/div><div class=\"mat-doc\">■対象：2026年3月31日までに満10歳に達している子ども<br>■年齢の数え方：法令の決まりにより、生まれた日から数え、誕生日の前日が終わる時に1つ加わるものとします。<br>■申込み：市の窓口または郵送で<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"kigen","q":"10月15日に、会則の改正を会員に通知した。","c":["1か月の期間の末日は11月14日で、改正は11月14日から効力を生じる。","1か月の期間の末日は11月15日で、改正は11月16日から効力を生じる。","1か月の期間の末日は11月14日で、改正は10月15日から効力を生じる。","1か月の期間の末日は11月14日で、改正は11月15日から効力を生じる。"],"a":3,"e":"「起算して」なので通知した10月15日を1日目とします。月で決めた期間は、最後の月の同じ日付（11月15日）の前日で終わるので、期間の末日は11月14日です。「経過した日」は期間が終わった次の日なので、効力は11月15日から生じます。「14日から」は、経過した日を期間の末日と取り違えています。「末日15日・効力16日」は、通知の日を数えていません。「10月15日から」は、起算の日を効力の生じる日と取り違えています。","p":"会則に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 スポーツクラブ会則（抜粋）<\/p><\/div><div class=\"mat-doc\">第12条 この会則の改正は、会員に通知した日から起算して1か月を経過した日から効力を生じる。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"kigen","q":"規則の一節「変更があったときは、《遅滞なく》届け出ること。」","c":["どんな理由があっても、わずかな遅れも許されない。","期限は特になく、都合のよいときに行えばよい。","決められた期日の前日までに行えばよい。","すぐ行うべきだが、正当な理由による遅れは許される。"],"a":3,"e":"「遅滞なく」は、時間をおかずに行うことを求めますが、病気や相手の不在など、正当な理由・合理的な理由による遅れは許されるという意味です。「どんな理由があってもわずかな遅れも許されない」のは「直ちに」の意味です。「都合のよいときに」は、すぐに行うことを求めている点を見落としています。「前日までに」は、期日を決める言い方と混同しています。","p":"傍線部の意味として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"kigen","q":"","c":["練習の後に部室の鍵をかけ、そのまま職員室へ返しに行った。","夜中に鍵をなくしたことに気づき、翌朝一番に顧問に届け出た。","今月の貸出簿を、月の半ばに顧問に提出した。","練習の後に部室の鍵をかけ、翌朝登校したときに職員室へ返した。"],"a":3,"e":"「直ちに」は一切の遅れを許さない言葉なので、鍵を持ち帰って翌朝返すのはきまりに反します。練習後すぐに返しに行くのは（1）どおりです。「遅滞なく」は、正当な理由・やむを得ない事情による遅れを許すので、夜中に気づいて翌朝一番に届け出たのは反しません。これを反すると考えるのは、「遅滞なく」を「直ちに」と同じに取る誤りです。「末日までに」は末日より前ならいつでもよいので、月の半ばの提出も反しません。","p":"きまりに反する行動として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 部室の鍵のきまり<\/p><\/div><div class=\"mat-doc\">（1）部室の鍵は、使用後、直ちに職員室へ返すこと。<br>（2）鍵をなくしたときは、遅滞なく顧問に届け出ること。<br>（3）鍵の貸出簿は、毎月末日までに顧問に提出すること。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"2027年2月10日に年間パスを買った。有効期間の最後の日はいつか。","c":["2027年12月31日","2027年3月31日","2028年2月9日","2028年3月31日"],"a":1,"e":"年度は4月1日から翌年の3月31日までです。2027年2月10日は、2026年4月1日に始まる「2026年度」に属するので、その末日の2027年3月31日が最後の日です。「2027年12月31日」は、年度を1月から12月までの「年」と取り違えています。「2028年2月9日」は、「年間」を購入した日から1年間と取っています。「2028年3月31日」は、2027年に買ったので「2027年度」と考え、年度を1つずらしています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>みなと市 文化会館 年間パス<\/p><\/div><div class=\"mat-doc\">・年間パスは、購入した日の属する年度の末日まで有効です。<br>・有効期間中は、会館の展示を何度でも見ることができます。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"10月22日（木）に修理を申し込んだ。自転車を渡してもらえる期限の日はいつか。","c":["10月27日（火）","10月28日（水）","10月29日（木）","10月30日（金）"],"a":2,"e":"受付日の翌日の23日（金）を1日目とし、土日を飛ばして26日（月）が2日目、27日（火）が3日目、28日（水）が4日目、29日（木）が5日目です。よって10月29日が期限です。27日は、土日も含めて暦の日で5日数えています（23〜27日）。28日は、受付日の22日を1日目に数えています。30日は、5営業日目の次の営業日を期限と取り違えています。","p":"案内に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>北町自転車店 修理の受付<\/p><\/div><div class=\"mat-doc\">・修理した自転車は、受付日の翌日から数えて5営業日以内にお渡しします。<br>・営業日は、月曜日から金曜日までです（土曜日・日曜日・祝日は休業）。<br>※10月22日から10月30日までの間に祝日はありません。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"10月1日に支払った費用の領収書は、いつまでに提出すればよいか。","c":["11月30日","10月31日","11月1日","12月1日"],"a":0,"e":"10月1日が属する月は10月で、その翌月は11月です。11月の末日なので、11月30日までに提出すればよく、「までに」なので30日当日も間に合います。10月31日は、「翌月」を見落として支払った月の末日としています。11月1日は、「翌月末日」を「支払った日から1か月後」と取り違えています。12月1日は、「11月30日までに」を「11月30日を過ぎた日まで」と、期限の日を1日ずらしています。","p":"資料に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 生徒会 会計のきまり（抜粋）<\/p><\/div><div class=\"mat-doc\">第6条 部活動で立て替えた費用の領収書は、支払った日の属する月の翌月末日までに、会計係へ提出する。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"","c":["12月10日に差し出し、12月11日に届いた応募","12月9日に差し出し、12月10日に届いた応募","12月8日に差し出し、12月11日に届いた応募","12月10日に図書館へ直接持っていった応募"],"a":1,"e":"「必着」は、締切日までに届いていなければならないという意味です。12月10日に届いたものは受け付けられます。「10日に差し出し11日に届いた」ものは、差し出した日で間に合うと考える「当日消印有効」と取り違えています。「8日に差し出し11日に届いた」ものは、早く出しても届いたのが締切の後なので受け付けられません。直接持っていくものは、応募方法の「郵送のみ」を見落としています。","p":"受け付けられる応募として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>北町図書館 読書感想文コンクール<\/p><\/div><div class=\"mat-doc\">■応募方法：郵送のみ<br>■締切：12月10日（必着）<br>■送り先：北町図書館 コンクール係<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"kigen","q":"","c":["時刻の定めはないが、できるだけ早く担任に連絡する。","診断を受けた翌日の午前8時15分までに担任に連絡する。","出席停止の期間が終わり、登校できるようになってから連絡する。","医師の指示を待ち、出席停止が終わる日までに連絡する。"],"a":0,"e":"「速やかに」は「できるだけ早く」という意味で、何時まで・何日以内という定めを表す言葉ではありません。よって、時刻の定めはないが、できるだけ早く連絡するものが正解です。「翌日の午前8時15分まで」は、欠席の連絡の決まりを診断の連絡に当てはめています。「登校できるようになってから」と「出席停止が終わる日までに」は、早く連絡することを求める「速やかに」の意味を見落としています。","p":"感染症と診断されたときの連絡について、お知らせから読み取れることとして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【お知らせ】<\/b>欠席の連絡について<\/p><\/div><div class=\"mat-doc\">・体調不良などで欠席するときは、当日の午前8時15分までに、学校へ電話で連絡してください。<br>・医師から感染症と診断されたときは、速やかに担任へ連絡してください。出席停止の期間は、医師の指示によります。<\/div><\/section>","m":"難易度 ★☆☆ 基礎"},{"g":"kigen","q":"延滞3日で、10月20日に図書を返却した。新たに図書を借りられる最初の日はいつか。","c":["10月21日","10月23日","10月24日","10月25日"],"a":2,"e":"返却した日の翌日の10月21日を1日目として3日を数えると、21日・22日・23日です。この3日が経過するまで借りられないので、借りられる最初の日は24日です。23日は、返却した20日を1日目に数えています。25日は、起算の日の21日を数えず、22日から3日を数えています。21日は、貸出しを止める期間があることを見落としています。","p":"資料に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>北町図書館 利用のきまり（抜粋）<\/p><\/div><div class=\"mat-doc\">第10条 返却期限を過ぎて図書を返却した利用者は、返却した日の翌日から起算して、延滞した日数と同じ日数が経過するまで、新たに図書を借りることができない。<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"2学期の期末テストのとき、部活動が停止されるのは何日間か。","c":["3日間","4日間","6日間","7日間"],"a":3,"e":"初日の12月8日の3日前は、例と同じく8−3＝5で12月5日です。停止は5日から11日までで、両端を含めて11−5＋1＝7日間です。6日間は、11−5の引き算だけで、両端の一方を数えていません。4日間は、テスト期間（8日〜11日）だけを数えています。3日間は、「3日前から」の3をそのまま日数と取っています。","p":"資料に照らして最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>青葉高校 部活動のきまり（抜粋）と2学期の予定<\/p><\/div><div class=\"mat-doc\"><b>【きまり】<\/b><br>定期テストの初日の3日前から、テストの最終日まで、部活動を停止する（例：初日が5日なら、2日から停止する）。<br><b>【2学期の予定】<\/b><br>期末テスト：12月8日から12月11日まで<\/div><\/section>","m":"難易度 ★★☆ 標準"},{"g":"kigen","q":"","c":["10月30日の消印で郵送した申請書が11月1日に届いた場合は、期限に間に合わない。","10月29日に窓口へ持っていった申請書は、期限に間に合う。","11月10日に不採用の通知を受けた者は、11月17日に再審査を申し出ることができる。","申請の後に住所が変わったが、手術で入院していたため、退院した当日に届け出た場合は、きまりに反しない。"],"a":2,"e":"「〜の日から起算して」は、その日を含めて1日目と数えるという意味です。（3）では通知を受けた11月10日が1日目で、7日目は10＋7−1＝16なので、申し出られるのは11月16日までです。17日を最後の日とするのは通知の日を数えない誤りで、これが適当でないものです。郵送は「必着」なので、30日の消印でも11月1日に届けば間に合いません。29日の持参は「30日までに」に入ります。手術で入院中だったのはやむを得ない事情で、退院の当日に届け出たのは「遅滞なく」に反しません。","p":"案内に照らして適当でないものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【案内】<\/b>みなと市 給付型奨学金（高校生）<\/p><\/div><div class=\"mat-doc\">（1）申請書は、10月30日までに市役所の窓口へ提出すること。郵送の場合は、同日必着とする。<br>（2）申請の後、住所に変更があったときは、遅滞なく届け出ること。<br>（3）不採用の通知を受けた者は、通知を受けた日から起算して7日以内に、再審査を申し出ることができる。<\/div><\/section>","m":"難易度 ★★★ 発展"},{"g":"kigen","q":"応募要項「締切：1月15日（《当日消印有効》）」","c":["1月15日までに届いていなければ、受け付けない。","1月15日までの消印があれば、届くのが16日以降でも受け付ける。","書類に書いた日付が1月15日までなら、いつ出しても受け付ける。","1月16日までに届けば、消印の日付にかかわらず受け付ける。"],"a":1,"e":"「当日消印有効」は、締切の日までに郵便局が受け付けて消印を押したものなら、届くのが締切の後でも受け付けるという意味です。「1月15日までに届いていなければ」は「必着」の意味です。「書類に書いた日付」は、郵便局が押す消印の日付を、応募者が書類に書く日付と取り違えています。「16日までに届けば」は、消印の日付という基準を見落としています。","p":"傍線部の意味として最も適当なものを選べ。","m":"難易度 ★☆☆ 基礎"},{"g":"kigen","q":"","c":["初日を算入し、2028年3月31日まで","初日を算入せず、2028年4月1日まで","初日を算入し、2028年4月1日まで","初日を算入せず、2028年3月31日まで"],"a":0,"e":"第5条の期間は2027年4月1日の始まり（午前0時）から始まるので、第20条のただし書きにより初日を算入します。4月1日を1日目とする1年は、翌年の同じ日付（2028年4月1日）の前日、つまり2028年3月31日で終わります。「算入せず、4月1日まで」は、ただし書きを見落として原則を当てはめています。「算入し、4月1日まで」は、同じ日付の前日で終わることを見落としています。「算入せず、3月31日まで」は、算入しないのに初日から数えた日付になっていて、数え方と日付が合いません。","p":"会則に照らして、第5条の有効期間として最も適当なものを選べ。","d":"<section class=\"mat-block mat-doc\"><div class=\"mat-head\"><p class=\"mat-title\"><b>【資料】<\/b>みなと市 図書館友の会 会則（抜粋）<\/p><\/div><div class=\"mat-doc\">第5条 会員の資格の有効期間は、2027年4月1日から1年間とする。<br>第20条 この会則に定める期間は、初日を算入しないで計算する。ただし、期間が午前0時から始まるときは、初日を算入する。<\/div><\/section>","m":"難易度 ★★★ 発展"}];
+  var GUIDES = {"joken":"## 範囲と条件の言葉 ― 境目と例外を正確に読む\n\n### 要点\n規約や案内は、「だれが・何が・どこまで」を言葉で区切っています。答えが分かれるのは、たいてい**境目の数**と**例外の書き方**です。\n\n| 言葉 | 基準の数を | 例（基準10） |\n|---|---|---|\n| 以上 | 含む | 10、11、12… |\n| 以下 | 含む | 10、9、8… |\n| 超える | 含まない | 11、12… |\n| 未満・満たない | 含まない | 9、8… |\n\n「以」の字が付けば基準を含む、と覚えます。「60点以上80点未満」なら、60は入り80は入りません。\n\n### 範囲をしぼる言葉・例外を示す言葉\n- **〜に限る**：それ以外は認めない。「カードをお持ちの方に限り予約できる」＝カードがなければ予約できない。\n- **〜を除く**：範囲から外す。「月〜金（祝日を除く）」＝祝日の月曜日は入らない。\n- **ただし**：前の決まりの例外や条件を付け加える。ただし書きは本文より優先して当てはめる。\n- **この限りでない**：前の決まりをその場合には当てはめない。「禁止する。ただし、〜の場合は、この限りでない」＝その場合は禁止されない。\n- **原則として**：ふつうはそうだが、例外がありうる。「必ず」とは違う。\n- **なお**：別の事柄を付け加える。例外を示す「ただし」とは働きが違う。\n\n### 「いずれか」と「すべて」\n- **いずれかに当てはまる**：一つでも当てはまればよい。\n- **すべてを満たす／いずれにも該当する**：全部当てはまる必要がある。\n\n「いずれにも」は「すべて」と同じ意味になる点に注意します。\n\n### 手順\n1. 条件の言葉に印を付け、数の境目を数直線で書く。\n2. ただし書き・かっこ書き（「〜を除く」）を探し、本文より先に当てはめる。\n3. 条件が複数あるときは「一つでよいか・全部か」を決める。\n4. 選択肢の人や物を、条件ごとに○×で確かめる。\n\n### よくある取り違え\n- 「超える」を「以上」と読み、境目の数を入れてしまう。\n- 「3歳未満は無料」の3歳を無料に入れてしまう。\n- ただし書きの上限（「20人分を限度とする」）を見落とし、そのまま掛け算する。\n- 「原則として」を「必ず」と読む。\n- 「いずれかに当てはまれば」を「すべてに当てはまれば」と読む（逆も）。\n- 端数の扱い（「1時間に満たない端数は1時間とする」）を読まずに計算する。\n\n### 共通テストでの効き方\n第3問では、規約や募集要項を読んで「この条件で認められるのはどれか」を選ぶ問いがよく出ます。誤答は、境目の数を一つずらしたもの、ただし書きを外したもの、「いずれか」と「すべて」を入れ替えたものが中心です。選択肢の人物を一人ずつ条件表に当てはめれば、迷わずに決められます。","tsunagi":"## 並べる・選ぶ言葉 ― まとまりの大小を読む\n\n### 要点\n規約の文は、いくつもの物や条件をつないでいます。まず「全部なのか（並べる）」「どれか一つなのか（選ぶ）」を分け、次に「どこで大きく区切れるか」を読みます。\n\n| 働き | 小さいまとまり | 大きいまとまり | 段階が一つだけのとき |\n|---|---|---|---|\n| 並べる（全部） | 及び | 並びに | 及び |\n| 選ぶ（どれか） | 若しくは | 又は | 又は |\n\n- 「A及びB並びにC」＝（AとB）とC。三つとも対象だが、AとBがひとまとまり。\n- 「A若しくはB又はC」＝（AかB）かC。結局どれか一つでよいが、AとBが同じ仲間。\n- 同じ段階で三つ以上並べるときは「A、B及びC」「A、B又はC」と、最後だけに付ける。\n- 「並びに」「若しくは」は、それだけでは使わず、下の段階の「及び」、上の段階の「又は」があるときに使う。\n\n### そのほかの言葉\n- **かつ**：両方を満たす。「AであってかつB」。「又は」と組むと「（A又はB）であって、かつ、C」のように、かつの前後で大きく区切れる。\n- **等（など）**：挙げたものは例で、同じ種類のほかのものも含む。「飲食、通話等の迷惑行為」は、飲食と通話だけではない。\n- **それぞれ**：一つ一つについて。「各学級は、それぞれ2名を置く」＝学級の数×2名。「1年生及び2年生は、それぞれ第1体育館及び第2体育館」＝順に対応させる。\n- **ずつ**：一つ当たりの数。「5部ずつ配る」は、相手の数だけ掛ける。\n- **ごとに**：その単位のたびに。「20分ごとに発車」「10人ごとに1人」。端数の扱いの決まりもいっしょに読む。\n- **あわせて**：合計で。「本と雑誌をあわせて10冊まで」は、それぞれ10冊ではない。\n\n### 手順\n1. 「及び・並びに・又は・若しくは・かつ」に印を付ける。\n2. いちばん大きい区切り（並びに・又は・かつ）で文を二つに分ける。\n3. 分けた中を、小さい区切り（及び・若しくは）でさらに分け、かっこでくくる。\n4. 「ずつ・ごとに・それぞれ」は掛け算、「あわせて」は足し算の合計と確かめる。\n\n### よくある取り違え\n- 「又は」「若しくは」の大小を逆に覚える（大きいのは「又は」）。\n- 「及び」「並びに」を「どちらか」と読む（どちらも「全部」）。\n- 「あわせて10冊」を「それぞれ10冊」と読む。\n- 「10人ごとに1人（端数も1人）」で、端数を切り捨てる。\n- 「等」を「挙げたものだけ」と読む。\n\n### 共通テストでの効き方\n募集要項や利用規約で「どの条件の組み合わせなら認められるか」を問う設問では、「又は」と「かつ」の区切りを読み違えると、選択肢の人物の当てはめがすべてずれます。日常の案内では書き方があいまいなこともあるので、問題では資料の書きぶりどおりに区切り、自分の常識で補わないことが大切です。","tetsuzuki":"## 手続きと文書の言葉 ― 似た言葉の「違い」が答えを決める\n\n案内・規約・募集要項には、手続きの言葉がたくさん出てきます。日常では何となく読み流す言葉ですが、試験では**似た言葉の違い**が、そのまま選択肢の正誤を分けます。\n\n### 要点：組にして覚える\n\n| 組 | 違い |\n|---|---|\n| 申請／届出 | 申請は許可などを求めて願い出る（相手の許可があって初めて認められる）。届出は決められた事柄を知らせる（許可を待たない） |\n| 発行／交付 | 発行は証明書などを作って出す。交付は相手に手渡す（生徒が受け取るのは交付の日） |\n| 提出／提示 | 提出は差し出して相手に渡す。提示は見せる（見せたら返してもらう） |\n| 免除／還付 | 免除は、はじめから払わなくてよい。還付は、いったん納めたものを返す |\n| 失効／無効／取消し | 失効は期限切れなどで**その時から**効力がなくなる。無効は**はじめから**効力がない。取消しは、取り消す決定があって初めて効力を失う（手続きがなければ効力は失われない） |\n| 代理／委任 | 委任は本人が手続きを人に任せること（委任状は本人が書く）。代理人がした手続きは本人がしたことになる |\n| 随時／適宜 | 随時は「いつでも」。適宜は「各自がその場に合わせて判断して」 |\n| 一律／按分 | 一律は全員同じ額。按分は人数などの割合に応じて分ける |\n\nほかに、**所定の**＝あらかじめ決められた（所定の用紙＝決められた用紙）、**別途**＝それとは別に（別途1,200円＝含まれていないので足す）、**該当する**＝条件に当てはまる、**〜に準ずる**＝〜と同じように扱う（ただし書きの例外に注意）。\n\n### 手順\n\n1. 手続きの言葉に印をつけ、「誰が」「誰に」「何を」するのかを確かめる。\n2. 許可が要るのか（申請）、知らせるだけか（届出）を分ける。\n3. お金の言葉（別途・一律・按分・免除・還付）は、式を書いてから計算する。按分は「全体×自分の分÷合計」。\n4. 効力の言葉（失効・無効・取消し）は、「いつから効力がないのか」を考える。\n5. 「準ずる」「該当する」の後に続く**ただし書き**を最後に確かめる。\n\n### よくある取り違え\n\n- 「別途」の費用を、表示の金額に含まれていると読む。\n- 「一律300円」を「全員まとめて300円」と読む。子どもは無料と常識で補う。\n- 按分の前に差し引く額（出店料など）を忘れる。\n- 「免除」された人にも「還付」があると考える（納めていなければ返すものはない）。\n- 失効したカードを、あとから「更新」できると考える。\n- 委任状を代理人が書く、代理人の本人確認に本人の書類を持っていく。\n\n### 共通テストでの効き方\n\n第3問の資料には、募集要項や施設の利用案内がよく使われます。選択肢は「資料の言葉を少しだけ言い換えたもの」なので、申請を届出に、交付を発行に、といった**一語のすり替え**が誤答の作り方の中心になります。言葉の組を知っていれば、本文に戻って一語ずつ照らし合わせるだけで、正誤が確実に決まります。","kigen":"## 時と期限の言葉 ― 「その日を含むか」を一つずつ決める\n\n締切や期間の問題で差がつくのは、計算力よりも**言葉の読み方**です。「その日を数えるのか」「その日は含まれるのか」を、言葉ごとに決めておきましょう。\n\n### 要点1：基準の日を含むかどうか\n\n| 言葉 | 基準の日 | 例（基準が10月20日） |\n|---|---|---|\n| 以前・以降（以後） | 含む | 10月20日以前＝20日も入る |\n| より前・より後 | 含まない | 10月20日より前＝19日まで |\n| 〜までに | 含む | 10月20日までに＝20日も間に合う |\n| 〜の前日まで | 前の日まで | 10月20日の前日まで＝19日まで |\n\n### 要点2：期間の数え方\n\n- **法令の原則は初日不算入**：「通知を受けた日から10日以内」は、通知の日を数えず、翌日を1日目とします。ただし、期間が午前0時から始まるとき（「4月1日から1年間」など）は初日を数えます。\n- **「〜の日から起算して」**は、その日を1日目として数えます。\n- **「〜を経過した日」**は、期間の最後の日の**次の日**です。\n- 月や年で決めた期間は、暦で数え、最後の月の「同じ日付の前日」で終わります。10月15日を1日目とする1か月は、11月14日までです。\n- 日常の案内では「貸出日を含めて7日間」のように**資料が数え方を決めている**ことが多いので、そのときは資料に従います。\n\n### 要点3：急ぐ度合いの言葉\n\n- **直ちに**：一切の遅れを許さない。何をおいてもすぐに。\n- **速やかに**：できるだけ早く。何日以内という定めではない。\n- **遅滞なく**：すぐに行うべきだが、正当な理由による遅れは許される。\n\n### 要点4：年齢と郵便\n\n- **満〜歳**は生まれた日から実際に過ぎた年数で数えます。法令では、誕生日の**前日が終わる時**に1つ加わります。4月1日生まれの人が早い学年に入るのはこのためです。\n- **当日消印有効**は、締切日までに郵便局で受け付けられていれば、届くのが後でもよい。**必着**は、締切日までに**届いて**いなければならない。\n\n### 手順\n\n1. 期限の言葉に印をつけ、上の表で「含む・含まない」を決める。\n2. 数え方の決まり（初日を数えるか、営業日か暦の日か）を資料から探す。\n3. カレンダーを書き、1日目・2日目…と実際に数える。引き算だけで済ませない（12月5日から11日までは11−5＋1＝7日間）。\n4. 「経過した日」「翌日から」など、最後の1日のずれをもう一度確かめる。\n\n### よくある取り違え\n\n- 「以前」を「より前」と同じと考え、基準の日を外す。\n- 必着の締切に、消印の日で間に合うと考える。\n- 「年度」を1月から12月までと考える。年度は4月1日から翌年3月31日までで、2027年2月は「2026年度」。\n- 両端の日を数えず、引き算の答えを日数にしてしまう。\n\n### 共通テストでの効き方\n\n案内や規約の問題では、「この人は期限に間に合うか」という当てはめがよく出ます。誤答は、たいてい**1日だけずれた日付**です。言葉の意味から1日目と最後の日を決め、指で数えて確かめる習慣が、そのまま得点になります。"};
+  var WORDS = [];
+
+  var els = {};
+  ["unit-groups","selected-unit-box","selected-unit-label","selected-unit-count",
+   "btn-make-quiz","btn-view-guide",
+   "error-banner","error-text","error-close",
+   "view-setup","view-quiz","view-result","view-guide","view-stats",
+   "quiz-count","quiz-score","quiz-unit","quiz-dots","quiz-material","quiz-prompt","quiz-question","quiz-source","quiz-choices",
+   "quiz-feedback","feedback-verdict","feedback-head","feedback-explanation","feedback-translation","feedback-translation-text","feedback-meta",
+   "btn-next-question",
+   "result-frac","result-message","btn-retry-quiz","btn-new-quiz","btn-guide-from-result","btn-change-unit",
+   "guide-content","btn-guide-back","btn-guide-quiz",
+   "stats-body","btn-stats","btn-stats-back","btn-stats-reset","btn-stats-from-result",
+   "btn-wrongbox","btn-wrong-only","range-from","range-to","btn-range"
+  ].forEach(function(id){ els[id.replace(/-([a-z])/g, function(_,c){return c.toUpperCase();})] = document.getElementById(id); });
+
+  var SET_SIZE = 10;
+  var quizData = [];
+  var currentIndex = 0;
+  var score = 0;
+  var results = [];
+  var selectedUnit = null;
+  var isWrongReview = false;
+
+  // 問題文と正解から安定したIDを作る（データの並び順が変わってもずれない）
+  function qid(text){
+    var h = 5381, s = String(text);
+    for(var i=0;i<s.length;i++){ h = ((h*33) ^ s.charCodeAt(i)) >>> 0; }
+    return h.toString(36);
+  }
+  var QID_MAP = {};
+  POOL.forEach(function(q){
+    q.id = qid(q.q + "|" + q.c[q.a]);
+    QID_MAP[q.id] = q;
+  });
+
+  // ===================== 学習記録（この端末のブラウザ内だけに保存） =====================
+  var RECENT_MAX = 60;
+  var DAYS_MAX  = 400;
+
+  function emptyStore(){ return { units:{}, wrong:[], recent:{}, days:[] }; }
+
+  var store = (function(){
+    try{
+      var raw = window.localStorage.getItem(CONFIG.storeKey);
+      if(!raw) return emptyStore();
+      var o = JSON.parse(raw);
+      return {
+        units:  o.units  || {},
+        wrong:  Array.isArray(o.wrong) ? o.wrong : [],
+        recent: o.recent || {},
+        days:   o.days   || []
+      };
+    }catch(e){ return emptyStore(); }
+  })();
+
+  var storageOK = true;
+  function saveStore(){
+    try{ window.localStorage.setItem(CONFIG.storeKey, JSON.stringify(store)); }
+    catch(e){ storageOK = false; }
+  }
+
+  function rangeUnit(from, to){
+    return { id: "r" + from + "-" + to, label: "No." + from + "〜" + to, from: from, to: to };
+  }
+
+  function findUnit(uid){
+    var found = null;
+    UNITS.forEach(function(g){
+      g.items.forEach(function(it){ if(it.id === uid) found = it; });
+    });
+    if(!found){
+      var m = /^r(\d+)-(\d+)$/.exec(uid);
+      if(m) found = rangeUnit(+m[1], +m[2]);
+    }
+    return found;
+  }
+  function unitLabelOf(uid){
+    var u = findUnit(uid);
+    return u ? u.label : uid;
+  }
+
+  function poolOf(unit){
+    if(unit.from){
+      return POOL.filter(function(q){ return q.no >= unit.from && q.no <= unit.to; });
+    }
+    return POOL.filter(function(q){ return q.g === unit.id; });
+  }
+
+  function todayKey(){
+    var d = new Date();
+    function p(n){ return (n<10?"0":"") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+
+  function recordAnswer(id, isCorrect){
+    var at = store.wrong.indexOf(id);
+    if(isCorrect){
+      if(at >= 0) store.wrong.splice(at, 1);   // 正解したら苦手ボックスから外す
+    } else if(at < 0){
+      store.wrong.push(id);
+    }
+  }
+
+  function recordQuizFinished(unitId, asked, correct){
+    var u = store.units[unitId] || { attempts:0, asked:0, correct:0, last:"" };
+    u.attempts += 1;
+    u.asked    += asked;
+    u.correct  += correct;
+    u.last      = todayKey();
+    store.units[unitId] = u;
+    if(store.days.indexOf(u.last) < 0){
+      store.days.push(u.last);
+      if(store.days.length > DAYS_MAX) store.days = store.days.slice(-DAYS_MAX);
+    }
+    saveStore();
+  }
+
+  function rememberAsked(unitId, questions){
+    var seen = store.recent[unitId] || [];
+    questions.forEach(function(q){
+      var at = seen.indexOf(q.id);
+      if(at >= 0) seen.splice(at, 1);
+      seen.push(q.id);
+    });
+    if(seen.length > RECENT_MAX) seen = seen.slice(-RECENT_MAX);
+    store.recent[unitId] = seen;
+    saveStore();
+  }
+
+  function wrongBoxQuestions(limit){
+    var out = [];
+    store.wrong.forEach(function(id){ if(QID_MAP[id]) out.push(QID_MAP[id]); });
+    return shuffleArray(out).slice(0, limit || SET_SIZE);
+  }
+  function wrongBoxCount(){
+    return store.wrong.filter(function(id){ return QID_MAP[id]; }).length;
+  }
+
+  function switchView(name){
+    ["setup","quiz","result","guide","stats"].forEach(function(v){
+      els["view"+v[0].toUpperCase()+v.slice(1)].hidden = (v !== name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function showError(msg){
+    els.errorText.textContent = msg;
+    els.errorBanner.hidden = false;
+  }
+  function clearError(){ els.errorBanner.hidden = true; }
+  els.errorClose.addEventListener("click", clearError);
+
+  function escapeHTML(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+  // 《》で囲んだ部分を傍線にする
+  function markup(s){
+    return escapeHTML(s).replace(/《(.+?)》/g, '<span class="bosen">$1</span>');
+  }
+
+  // ---- 単元選び ----
+  function renderUnitGroups(){
+    els.unitGroups.innerHTML = "";
+    UNITS.forEach(function(group){
+      var wrap = document.createElement("div");
+      wrap.className = "unit-group";
+      var h3 = document.createElement("h3");
+      h3.textContent = group.chapter;
+      wrap.appendChild(h3);
+      var chips = document.createElement("div");
+      chips.className = "chips";
+      group.items.forEach(function(item){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = item.label;
+        btn.dataset.unitId = item.id;
+        btn.addEventListener("click", function(){ selectUnit(item); });
+        chips.appendChild(btn);
+      });
+      wrap.appendChild(chips);
+      els.unitGroups.appendChild(wrap);
+    });
+  }
+  renderUnitGroups();
+
+  function selectUnit(item){
+    selectedUnit = item;
+    Array.prototype.forEach.call(els.unitGroups.querySelectorAll(".chip"), function(chip){
+      chip.classList.toggle("active", chip.dataset.unitId === item.id);
+    });
+    els.selectedUnitLabel.textContent = item.label + (item.hint ? "（" + item.hint + "）" : "");
+    els.selectedUnitCount.textContent = " 全" + poolOf(item).length + "問";
+    els.selectedUnitBox.hidden = false;
+    els.btnMakeQuiz.disabled = false;
+    els.btnViewGuide.disabled = false;
+    clearError();
+  }
+
+  if(els.btnRange){
+    els.btnRange.addEventListener("click", function(){
+      var a = parseInt(els.rangeFrom.value, 10), b = parseInt(els.rangeTo.value, 10);
+      if(isNaN(a) || isNaN(b)){ showError("はじめとおわりの番号を数字で入れてください。"); return; }
+      if(a > b){ var t = a; a = b; b = t; }
+      a = Math.max(1, a); b = Math.min(CONFIG.maxNo, b);
+      var u = rangeUnit(a, b);
+      if(!poolOf(u).length){ showError("No." + a + "〜" + b + " には問題がありません。"); return; }
+      els.rangeFrom.value = a; els.rangeTo.value = b;
+      selectUnit(u);
+      els.selectedUnitBox.scrollIntoView({ block:"nearest" });
+    });
+  }
+
+  // ---- 出題 ----
+  function shuffleArray(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function shuffleChoices(q){
+    var order = shuffleArray(q.c.map(function(_, i){ return i; }));
+    var copy = {};
+    Object.keys(q).forEach(function(k){ copy[k] = q[k]; });
+    copy.c = order.map(function(i){ return q.c[i]; });
+    copy.a = order.indexOf(q.a);
+    return copy;
+  }
+
+  // 同じ語が1セットに重ならないように選ぶ（足りなければ重ねる）
+  function pickDistinct(list, n){
+    var used = {}, out = [], rest = [];
+    list.forEach(function(q){
+      if(out.length >= n){ return; }
+      if(q.w && used[q.w]){ rest.push(q); return; }
+      if(q.w) used[q.w] = true;
+      out.push(q);
+    });
+    return out.concat(rest).slice(0, n);
+  }
+
+  function pickQuizForUnit(unit){
+    var pool = poolOf(unit);
+    if(!pool.length) return null;
+    // 直近に出した問題をいったん後回しにして、同じ問題の再出現を減らす
+    var seen = store.recent[unit.id] || [];
+    var fresh = pool.filter(function(q){ return seen.indexOf(q.id) < 0; });
+    var picked;
+    if(fresh.length >= SET_SIZE){
+      picked = pickDistinct(shuffleArray(fresh), SET_SIZE);
+    } else {
+      // 未出題が足りなくなったら一巡したとみなし、記憶を流して全体から選び直す
+      picked = pickDistinct(shuffleArray(fresh).concat(
+        shuffleArray(pool.filter(function(q){ return fresh.indexOf(q) < 0; }))
+      ), SET_SIZE);
+      store.recent[unit.id] = [];
+    }
+    rememberAsked(unit.id, picked);
+    return picked.map(shuffleChoices);
+  }
+
+  function beginQuiz(questions, title){
+    quizData = questions;
+    currentIndex = 0; score = 0; results = [];
+    renderQuizDots();
+    els.quizUnit.textContent = title;
+    renderQuestion();
+    switchView("quiz");
+  }
+
+  function startQuizWith(questions, title){
+    if(!questions || !questions.length) return false;
+    isWrongReview = true;
+    beginQuiz(questions.map(shuffleChoices), title);
+    return true;
+  }
+
+  function startQuiz(){
+    clearError();
+    if(!selectedUnit) return;
+    isWrongReview = false;
+    var qs = pickQuizForUnit(selectedUnit);
+    if(!qs){
+      showError("「" + selectedUnit.label + "」の問題は準備中です。別の単元をお試しください。");
+      switchView("setup");
+      return;
+    }
+    beginQuiz(qs, CONFIG.unitWord + ": " + selectedUnit.label);
+  }
+
+  function renderQuizDots(){
+    els.quizDots.innerHTML = "";
+    quizData.forEach(function(){ els.quizDots.appendChild(document.createElement("span")); });
+    updateDots();
+  }
+  function updateDots(){
+    var dots = els.quizDots.children;
+    for(var i=0;i<dots.length;i++){
+      dots[i].className = "";
+      if(results[i] === "correct") dots[i].classList.add("done-correct");
+      else if(results[i] === "wrong") dots[i].classList.add("done-wrong");
+      else if(i === currentIndex) dots[i].classList.add("current");
+    }
+  }
+
+  function renderQuestion(){
+    var q = quizData[currentIndex];
+    els.quizCount.textContent = "問 " + (currentIndex+1) + " / " + quizData.length;
+    els.quizScore.textContent = "正解 " + score;
+    els.quizPrompt.textContent = q.p || "";
+    els.quizPrompt.hidden = !q.p;
+    els.quizMaterial.innerHTML = q.d || "";   // 資料（ビルド時に作った HTML）
+    els.quizMaterial.hidden = !q.d;
+    els.quizQuestion.innerHTML = markup(q.q || "");
+    els.quizQuestion.hidden = !q.q;
+    els.quizQuestion.classList.toggle("big", !!q.big);
+    els.quizSource.textContent = q.s || "";
+    els.quizSource.hidden = !q.s;
+    els.quizFeedback.hidden = true;
+    els.btnNextQuestion.hidden = true;
+    updateDots();
+
+    els.quizChoices.innerHTML = "";
+    var letters = ["①","②","③","④","⑤","⑥"];   // 資料の中で「生徒A」「A店」を使うので、選択肢は共通テストと同じ丸数字にする
+    q.c.forEach(function(choiceText, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.innerHTML = '<span class="badge">' + letters[idx] + '</span><span></span>';
+      btn.querySelector("span:last-child").textContent = choiceText;
+      btn.addEventListener("click", function(){ onChoose(idx); });
+      els.quizChoices.appendChild(btn);
+    });
+  }
+
+  function onChoose(idx){
+    var q = quizData[currentIndex];
+    var buttons = els.quizChoices.querySelectorAll(".choice");
+    Array.prototype.forEach.call(buttons, function(b){ b.disabled = true; });
+
+    var isCorrect = (idx === q.a);
+    buttons[idx].classList.add(isCorrect ? "correct" : "incorrect");
+    if(!isCorrect) buttons[q.a].classList.add("correct");
+
+    if(isCorrect) score++;
+    results[currentIndex] = isCorrect ? "correct" : "wrong";
+    recordAnswer(q.id, isCorrect);
+    saveStore();
+    if(window.Tsukumo) Tsukumo.answer(isCorrect);   // 付喪神（道場共通/tsukumo）
+    updateDots();
+    els.quizScore.textContent = "正解 " + score;
+
+    els.feedbackVerdict.textContent = isCorrect ? "○ 正解！" : "× 残念、不正解";
+    els.feedbackVerdict.className = "verdict " + (isCorrect ? "correct" : "incorrect");
+    els.feedbackHead.textContent = q.h || "";
+    els.feedbackHead.hidden = !q.h;
+    els.feedbackExplanation.textContent = q.e || "";
+    if(q.t){
+      els.feedbackTranslationText.innerHTML = markup(q.t);
+      els.feedbackTranslation.hidden = false;
+    } else {
+      els.feedbackTranslation.hidden = true;
+    }
+    els.feedbackMeta.textContent = q.m || "";
+    els.feedbackMeta.hidden = !q.m;
+    els.quizFeedback.hidden = false;
+    els.btnNextQuestion.hidden = false;
+    els.btnNextQuestion.textContent = (currentIndex === quizData.length-1) ? "結果を見る" : "次の問題へ";
+    // 解説とボタンが画面の外に出ないように寄せる
+    try{
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.btnNextQuestion.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
+    }catch(e){
+      els.btnNextQuestion.scrollIntoView(false);
+    }
+  }
+
+  els.btnNextQuestion.addEventListener("click", function(){
+    if(currentIndex < quizData.length-1){
+      currentIndex++;
+      renderQuestion();
+      els.quizCount.scrollIntoView({ block: "nearest" });
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult(){
+    var total = quizData.length;
+    els.resultFrac.textContent = score + "/" + total;
+    var ratio = score/total;
+    var msg;
+    if(score === total) msg = "満点です！お見事な出来栄え。もう一つ別の範囲にも挑戦してみましょう。";
+    else if(ratio >= 0.7) msg = "よくできました。間違えた問題の解説を読み返して、仕上げていきましょう。";
+    else if(ratio >= 0.4) msg = "もう少しです。解説を読み直して、同じ範囲にもう一度挑戦してみましょう。";
+    else msg = CONFIG.lowScoreMessage;
+    els.resultMessage.textContent = msg;
+
+    if(window.Tsukumo) Tsukumo.finish(total, score);
+    if(selectedUnit && !isWrongReview){
+      recordQuizFinished(selectedUnit.id, total, score);
+    } else {
+      saveStore();
+    }
+
+    var wrongCount = results.filter(function(r){ return r === "wrong"; }).length;
+    els.btnWrongOnly.hidden = (wrongCount === 0);
+    if(wrongCount) els.btnWrongOnly.textContent = "間違えた" + wrongCount + "問だけもう一度";
+    els.btnGuideFromResult.hidden = !selectedUnit || isWrongReview;
+    els.btnNewQuiz.hidden = !selectedUnit || isWrongReview;
+
+    switchView("result");
+  }
+
+  els.btnRetryQuiz.addEventListener("click", function(){
+    beginQuiz(quizData.map(shuffleChoices), els.quizUnit.textContent);
+  });
+  els.btnNewQuiz.addEventListener("click", function(){ startQuiz(); });
+  els.btnChangeUnit.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnGuideFromResult.addEventListener("click", function(){ showGuide(); });
+  els.btnGuideBack.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnGuideQuiz.addEventListener("click", function(){ startQuiz(); });
+
+  // ---- 学習ガイド / 単語一覧 ----
+  function renderMarkdown(text){
+    try{
+      if(window.marked && typeof window.marked.parse === "function") return window.marked.parse(text);
+    }catch(e){}
+    return escapeHTML(text).replace(/\n/g, "<br>");
+  }
+
+  function wordListHTML(unit){
+    var rows = WORDS.filter(function(w){
+      return unit.from ? (w.no >= unit.from && w.no <= unit.to) : w.g === unit.id;
+    });
+    if(!rows.length) return "";
+    var html = '<h2>' + escapeHTML(unit.label) + ' の語</h2>'
+             + '<div style="overflow-x:auto"><table class="word-table"><thead><tr>'
+             + '<th>' + (unit.from ? "No." : "頁") + '</th><th>語</th><th>意味</th></tr></thead><tbody>';
+    rows.forEach(function(w){
+      html += '<tr><td class="no">' + (unit.from ? w.no : "p." + w.pg) + '</td>'
+           +  '<td class="w">' + escapeHTML(w.w) + (w.k ? '<small>' + escapeHTML(w.k) + (w.h ? "・" + escapeHTML(w.h) : "") + '</small>' : "") + '</td>'
+           +  '<td>' + escapeHTML(w.m) + (unit.from && w.pg ? ' <span style="color:var(--ink-soft);font-size:.78rem">p.' + w.pg + '</span>' : "") + '</td></tr>';
+    });
+    return html + '</tbody></table></div>';
+  }
+
+  function showGuide(){
+    clearError();
+    if(!selectedUnit) return;
+    var html = GUIDES[selectedUnit.id] ? renderMarkdown(GUIDES[selectedUnit.id]) : wordListHTML(selectedUnit);
+    els.guideContent.innerHTML = html || "<p>「" + escapeHTML(selectedUnit.label) + "」のガイドは準備中です。</p>";
+    switchView("guide");
+  }
+
+  // ===================== 記録画面 =====================
+  function pct(n, d){ return d ? Math.round(n / d * 100) : 0; }
+
+  function dayKey(d){
+    function p(x){ return (x<10?"0":"") + x; }
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+  function streakDays(){
+    if(!store.days.length) return 0;
+    var set = {};
+    store.days.forEach(function(d){ set[d] = true; });
+    var n = 0, cur = new Date();
+    if(!set[dayKey(cur)]) cur.setDate(cur.getDate() - 1);   // 今日まだなら昨日から数える
+    while(set[dayKey(cur)]){ n++; cur.setDate(cur.getDate() - 1); }
+    return n;
+  }
+
+  function calendarHTML(){
+    var now = new Date();
+    var year = now.getFullYear(), month = now.getMonth();
+    var first = new Date(year, month, 1).getDay();
+    var last = new Date(year, month+1, 0).getDate();
+    var set = {};
+    store.days.forEach(function(d){ set[d] = true; });
+    var html = '<div class="cal">';
+    ["日","月","火","水","木","金","土"].forEach(function(w){ html += '<span class="head">' + w + '</span>'; });
+    for(var i=0;i<first;i++) html += '<span></span>';
+    for(var d=1; d<=last; d++){
+      var cls = [];
+      if(set[dayKey(new Date(year, month, d))]) cls.push("on");
+      if(d === now.getDate()) cls.push("today");
+      html += '<span class="' + cls.join(" ") + '">' + d + '</span>';
+    }
+    return html + '</div>';
+  }
+
+  function renderStats(){
+    var uids = Object.keys(store.units);
+    var totalAttempts = 0, totalAsked = 0, totalCorrect = 0;
+    uids.forEach(function(u){
+      totalAttempts += store.units[u].attempts;
+      totalAsked    += store.units[u].asked;
+      totalCorrect  += store.units[u].correct;
+    });
+
+    var html = "";
+    if(!storageOK){
+      html += '<p class="stats-empty">このブラウザでは記録を保存できない設定になっています（プライベートモードなど）。'
+           +  'その場合でも、いま解いている分の「間違えた問題だけもう一度」は使えます。</p>';
+    }
+    if(!totalAttempts){
+      html += '<p class="stats-empty">まだ記録がありません。範囲を選んで10問解くと、ここに正答率と学習した日が残ります。</p>';
+      els.statsBody.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="stat-grid">'
+         +  '<div class="stat-tile"><span class="k">挑戦した回数</span><span class="v">' + totalAttempts + '<small>回</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">解いた問題</span><span class="v">' + totalAsked + '<small>問</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">通算の正答率</span><span class="v">' + pct(totalCorrect, totalAsked) + '<small>%</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">連続学習日数</span><span class="v">' + streakDays() + '<small>日</small></span></div>'
+         +  '</div>';
+
+    var wn = wrongBoxCount();
+    html += '<div class="stats-section-title">苦手ボックス</div>';
+    if(wn){
+      html += '<div class="wrongbox-line"><span>間違えたまま正解していない問題が <strong>' + wn + '問</strong> あります。</span>'
+           +  '<button type="button" class="btn btn-primary" id="btn-wrongbox-2">ここから10問解く</button></div>';
+    } else {
+      html += '<p class="stats-empty">いまは空です。間違えた問題がここにたまり、正解すると消えます。</p>';
+    }
+
+    uids.sort(function(a,b){
+      return pct(store.units[a].correct, store.units[a].asked) - pct(store.units[b].correct, store.units[b].asked);
+    });
+    html += '<div class="stats-section-title">' + CONFIG.unitWord + 'ごとの成績（正答率の低い順）</div>';
+    html += '<div style="overflow-x:auto"><table class="stat-table"><thead><tr>'
+         +  '<th>' + CONFIG.unitWord + '</th><th class="num">挑戦</th><th class="num">正答率</th><th style="width:90px"></th><th class="num">最終</th>'
+         +  '</tr></thead><tbody>';
+    uids.forEach(function(uid){
+      var u = store.units[uid];
+      var r = pct(u.correct, u.asked);
+      var cls = r < 50 ? "low" : (r < 80 ? "mid" : "");
+      html += '<tr><td>' + escapeHTML(unitLabelOf(uid)) + '</td>'
+           +  '<td class="num">' + u.attempts + '回</td>'
+           +  '<td class="num">' + r + '%</td>'
+           +  '<td><span class="rate-bar"><i class="' + cls + '" style="width:' + r + '%"></i></span></td>'
+           +  '<td class="num">' + (u.last || "-").slice(5).replace("-", "/") + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="stats-section-title">今月の学習した日</div>' + calendarHTML();
+
+    els.statsBody.innerHTML = html;
+    var btn2 = document.getElementById("btn-wrongbox-2");
+    if(btn2) btn2.addEventListener("click", openWrongBox);
+  }
+
+  function openWrongBox(){
+    clearError();
+    var qs = wrongBoxQuestions(SET_SIZE);
+    if(!qs.length){
+      showError("苦手ボックスは空です。まずは範囲を選んで挑戦してみましょう。");
+      switchView("setup");
+      return;
+    }
+    startQuizWith(qs, "苦手ボックス(" + qs.length + "問)");
+  }
+
+  function showStats(){ clearError(); renderStats(); switchView("stats"); }
+
+  els.btnStats.addEventListener("click", showStats);
+  els.btnStatsFromResult.addEventListener("click", showStats);
+  els.btnStatsBack.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnWrongbox.addEventListener("click", openWrongBox);
+
+  els.btnStatsReset.addEventListener("click", function(){
+    if(!window.confirm("これまでの記録と苦手ボックスをすべて消します。よろしいですか？")) return;
+    store = emptyStore();
+    try{ window.localStorage.removeItem(CONFIG.storeKey); }catch(e){}
+    renderStats();
+  });
+
+  els.btnWrongOnly.addEventListener("click", function(){
+    var wrong = quizData.filter(function(_, i){ return results[i] === "wrong"; });
+    if(!wrong.length) return;
+    startQuizWith(wrong, "間違えた問題の解き直し(" + wrong.length + "問)");
+  });
+
+  function refreshWrongBoxButton(){
+    var n = wrongBoxCount();
+    els.btnWrongbox.textContent = n ? ("苦手ボックスから10問(" + n + "問たまっています)") : "苦手ボックスから10問";
+    els.btnWrongbox.disabled = (n === 0);
+  }
+  refreshWrongBoxButton();
+
+  els.btnMakeQuiz.addEventListener("click", function(){ startQuiz(); });
+  els.btnViewGuide.addEventListener("click", function(){ showGuide(); });
+})();
+</script>
+<script src="tsukumo.js" data-subject="gendai"></script>
+<script src="riyou.js" data-site="jitsuyo"></script>
+</body>
+</html>
